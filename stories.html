@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories — Tsuki 月</title>
+    <meta name="description" content="A quiet collection of stories under moonlight.">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #171717;
+            --bg-secondary: #2B2B2B;
+            --text-primary: #F5F5F5;
+            --text-muted: #A3A3A3;
+            --text-dim: #737373;
+            --border-subtle: rgba(245, 245, 245, 0.06);
+            --border-hover: rgba(245, 245, 245, 0.18);
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-bg-hover: rgba(255, 255, 255, 0.07);
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-secondary);
+            border-radius: 3px;
+        }
+
+        .bg-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            overflow: hidden;
+            background: var(--bg-primary);
+            pointer-events: none;
+        }
+
+        .bg-image {
+            position: absolute;
+            inset: 0;
+            background: url("assets/moon.jpg") center/cover no-repeat;
+            filter: blur(14px) brightness(0.38) saturate(0.65);
+            transform: scale(1.08);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(23, 23, 23, 0.65) 0%, rgba(23, 23, 23, 0.82) 50%, rgba(23, 23, 23, 0.96) 100%);
+        }
+
+        .mist-container {
+            position: fixed;
+            inset: 0;
+            z-index: -7;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0.18;
+        }
+
+        .mist-layer {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 30%, rgba(245, 245, 245, 0.08) 0%, transparent 55%), radial-gradient(circle at 80% 40%, rgba(245, 245, 245, 0.06) 0%, transparent 50%), radial-gradient(circle at 40% 70%, rgba(245, 245, 245, 0.07) 0%, transparent 60%);
+            filter: blur(60px);
+        }
+
+        .mist-1 {
+            animation: drift-slow 70s linear infinite;
+        }
+
+        .mist-2 {
+            animation: drift-rev 100s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes drift-slow {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: translate(-5%, 4%) rotate(3deg) scale(1.05);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+        }
+
+        @keyframes drift-rev {
+            0% {
+                transform: translate(0, 0) rotate(180deg) scale(1.05);
+            }
+
+            50% {
+                transform: translate(4%, -5%) rotate(183deg) scale(1);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(180deg) scale(1.05);
+            }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(23, 23, 23, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 300;
+            font-size: 20px;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+            letter-spacing: 5px;
+        }
+
+        .logo span {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            position: relative;
+            padding: 6px 0;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .btn-explore {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            padding: 10px 24px;
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-explore:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width:768px) {
+            nav {
+                display: none;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        @media (max-width:768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 100px;
+            font-weight: 300;
+            letter-spacing: 16px;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            opacity: 0;
+            animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 520px;
+            margin-top: 28px;
+            opacity: 0;
+            animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+        }
+
+        .hero-title a.title-link {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .hero-moon {
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--text-dim);
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin: 80px 0;
+        }
+
+        @media (max-width:768px) {
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .story-entry {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 44px 40px 36px;
+            backdrop-filter: blur(24px) saturate(140%);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .story-entry.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .story-entry:hover {
+            background: var(--glass-bg-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-7px);
+            box-shadow: 0 16px 44px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+        }
+
+        .story-date {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .story-title {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 34px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .story-preview {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .story-read {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-top: 8px;
+            transition: var(--transition);
+        }
+
+        .story-read .arrow {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .story-entry:hover .story-read {
+            color: var(--text-primary);
+        }
+
+        .story-entry:hover .story-read .arrow {
+            transform: translateX(5px);
+        }
+
+        .story-entry:nth-child(1) {
+            transition-delay: 0s;
+        }
+
+        .story-entry:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+
+        .story-entry:nth-child(3) {
+            transition-delay: 0.2s;
+        }
+
+        .story-entry:nth-child(4) {
+            transition-delay: 0.3s;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(10, 10, 10, 0);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            pointer-events: none;
+            transition: background 0.55s ease, backdrop-filter 0.55s ease;
+        }
+
+        .modal-backdrop.open {
+            background: rgba(10, 10, 10, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            pointer-events: all;
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 660px;
+            max-height: 88vh;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            padding: 56px 56px 44px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            overflow: hidden;
+            transform: scale(0.86) translateY(24px);
+            opacity: 0;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+        }
+
+        .modal-backdrop.open .modal-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width:768px) {
+            .modal-panel {
+                padding: 36px 28px 32px;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-close svg {
+            transition: transform 0.4s ease;
+        }
+
+        .modal-close:hover svg {
+            transform: rotate(90deg);
+        }
+
+        .modal-date {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s;
+        }
+
+        .modal-title {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 42px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-top: 12px;
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease 0.28s, transform 0.5s ease 0.28s;
+        }
+
+        .modal-divider {
+            width: 48px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            margin-bottom: 32px;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.38s;
+        }
+
+        .modal-body {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 8px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .modal-body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .modal-story {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--text-muted);
+            line-height: 2.2;
+        }
+
+        .story-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .story-line.blank {
+            height: 0.8em;
+        }
+
+        .modal-backdrop.open .modal-date,
+        .modal-backdrop.open .modal-title,
+        .modal-backdrop.open .modal-divider {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            opacity: 0;
+            transition: opacity 0.5s ease 0.7s;
+        }
+
+        .modal-backdrop.open .modal-nav {
+            opacity: 1;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .nav-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--text-dim);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 60px 0;
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 20px;
+            letter-spacing: 6px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        body {
+            animation: bodyIn 0.8s ease forwards;
+        }
+
+        @keyframes bodyIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .page-fade-out {
+            animation: pageOut 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* ══════════════════════════════════════
+           ACCESS CODE GATE
+        ══════════════════════════════════════ */
+        .code-gate-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: rgba(10, 10, 10, 0);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            pointer-events: none;
+            transition: background 0.5s ease, backdrop-filter 0.5s ease;
+        }
+
+        .code-gate-backdrop.open {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            pointer-events: all;
+        }
+
+        .code-gate-panel {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 44px 36px;
+            text-align: center;
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+
+        .code-gate-backdrop.open .code-gate-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .code-gate-panel.shake {
+            animation: codeShake 0.4s ease;
+        }
+
+        @keyframes codeShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px);
+            }
+
+            40% {
+                transform: translateX(8px);
+            }
+
+            60% {
+                transform: translateX(-6px);
+            }
+
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        .code-gate-icon {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 28px;
+            color: var(--text-dim);
+            margin-bottom: 18px;
+        }
+
+        .code-gate-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .code-gate-desc {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .code-gate-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: var(--text-primary);
+            font-size: 16px;
+            letter-spacing: 6px;
+            text-align: center;
+            text-transform: uppercase;
+            outline: none;
+            transition: var(--transition);
+            margin-bottom: 8px;
+        }
+
+        .code-gate-input:focus {
+            border-color: var(--border-hover);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .code-gate-error {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #d98c8c;
+            min-height: 16px;
+            margin-bottom: 18px;
+        }
+
+        .code-gate-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .code-gate-submit {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .code-gate-submit:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-hover);
+        }
+
+        .code-gate-cancel {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 12px;
+            transition: var(--transition);
+        }
+
+        .code-gate-cancel:hover {
+            color: var(--text-primary);
+        }
+
+        @keyframes pageOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-wrapper">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+    </div>
+    <div class="mist-container">
+        <div class="mist-layer mist-1"></div>
+        <div class="mist-layer mist-2"></div>
+    </div>
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo"><span>Tsuki</span> <span>月</span></a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="poetry.html">Poetry</a>
+                <a href="stories.html" class="active">Stories</a>
+                <a href="episodes.html">EP's</a>
+            </nav>
+            <button class="btn-explore"
+                onclick="document.querySelector('.page-fade-out').classList.add('page-fade-out'); setTimeout(()=>{location.href='explore.html'},450);">Stories</button>
+        </div>
+    </header>
+    <section class="hero">
+        <h1 class="hero-title"><a href="explore.html" class="title-link">STORIES</a></h1>
+        <p class="hero-subtitle">"Every story begins long before<br>the first word is written."</p>
+        <div class="hero-moon">月</div>
+    </section>
+    <section class="container">
+        <div class="stories-grid">
+            <div class="story-entry" data-index="0">
+                <span class="story-date">14 January 2026</span>
+                <h3 class="story-title">अधूरी रात</h3>
+                <p class="story-preview">"उस रात चाँद पूरा था,<br>फिर भी कुछ अधूरा रह गया..."</p>
+                <div class="story-read">Read <span class="arrow">→</span></div>
+            </div>
+            <div class="story-entry" data-index="1">
+                <span class="story-date">2 March 2026</span>
+                <h3 class="story-title">आख़िरी ख़त</h3>
+                <p class="story-preview">"कुछ ख़त भेजे नहीं जाते,<br>वे उम्रभर दिल में रखे जाते हैं..."</p>
+                <div class="story-read">Read <span class="arrow">→</span></div>
+            </div>
+            <div class="story-entry" data-index="2">
+                <span class="story-date">18 April 2026</span>
+                <h3 class="story-title">बरगद</h3>
+                <p class="story-preview">"पुराने पेड़ सिर्फ़ छाया नहीं देते,<br>वे यादें भी सँभाल कर रखते हैं..."</p>
+                <div class="story-read">Read <span class="arrow">→</span></div>
+            </div>
+            <div class="story-entry" data-index="3">
+                <span class="story-date">9 June 2026</span>
+                <h3 class="story-title">मुसाफ़िर</h3>
+                <p class="story-preview">"हर सफ़र मंज़िल तक नहीं पहुँचता,<br>कोई सफ़र हमें ख़ुद तक ले आते हैं..."</p>
+                <div class="story-read">Read <span class="arrow">→</span></div>
+            </div>
+        </div>
+    </section>
+    <div class="modal-backdrop" id="modal">
+        <div class="modal-panel">
+            <button class="modal-close" id="modal-close" aria-label="Close story">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                Close
+            </button>
+            <span class="modal-date" id="modal-date-el"></span>
+            <h2 class="modal-title" id="modal-title-el"></h2>
+            <div class="modal-divider" id="modal-divider"></div>
+            <div class="modal-body" id="modal-body">
+                <div class="modal-story" id="modal-story"></div>
+            </div>
+            <div class="modal-nav">
+                <button class="nav-btn" id="btn-prev">← Previous</button>
+                <div class="nav-dot"></div>
+                <button class="nav-btn" id="btn-next">Next →</button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <a href="index.html" class="footer-logo">Tsuki 月</a>
+        <p class="footer-copy">Tsuki | Rights Reserved by [
+            ऋतम</p>
+    </footer>
+
+    <!-- Access Code Gate Modal -->
+    <div class="code-gate-backdrop" id="code-gate">
+        <div class="code-gate-panel" id="code-gate-panel">
+            <div class="code-gate-icon">月</div>
+            <div class="code-gate-title">Access Code</div>
+            <div class="code-gate-desc">This chapter is sealed. Enter the code to continue.</div>
+            <input type="text" class="code-gate-input" id="code-gate-input" maxlength="12" autocomplete="off"
+                placeholder="• • • • •">
+            <div class="code-gate-error" id="code-gate-error"></div>
+            <div class="code-gate-actions">
+                <button class="code-gate-cancel" id="code-gate-cancel">Cancel</button>
+                <button class="code-gate-submit" id="code-gate-submit">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ─── Access Code Gate ─── */
+        (function () {
+            const GATE_CODE = 'AINA';
+            const gate = document.getElementById('code-gate');
+            const gatePanel = document.getElementById('code-gate-panel');
+            const gateInput = document.getElementById('code-gate-input');
+            const gateError = document.getElementById('code-gate-error');
+            const gateSubmit = document.getElementById('code-gate-submit');
+            const gateCancel = document.getElementById('code-gate-cancel');
+            let pendingHref = null;
+
+            function isProtected(href) {
+                return href === 'stories.html' || href === 'poetry.html';
+            }
+
+            function unlocked() {
+                return sessionStorage.getItem('tsuki_aina_unlocked') === 'true';
+            }
+
+            function openGate(href) {
+                pendingHref = href;
+                gateInput.value = '';
+                gateError.textContent = '';
+                gate.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => gateInput.focus(), 300);
+            }
+
+            function closeGate() {
+                gate.classList.remove('open');
+                document.body.style.overflow = '';
+                pendingHref = null;
+            }
+
+            function proceed(href) {
+                document.body.classList.add('page-fade-out');
+                setTimeout(() => { window.location.href = href; }, 440);
+            }
+
+            function submitGate() {
+                const val = gateInput.value.trim().toUpperCase();
+                if (val === GATE_CODE) {
+                    sessionStorage.setItem('tsuki_aina_unlocked', 'true');
+                    const dest = pendingHref;
+                    closeGate();
+                    proceed(dest);
+                } else {
+                    gateError.textContent = 'Incorrect code. Try again.';
+                    gatePanel.classList.remove('shake');
+                    void gatePanel.offsetWidth;
+                    gatePanel.classList.add('shake');
+                    gateInput.value = '';
+                    gateInput.focus();
+                }
+            }
+
+            gateSubmit.addEventListener('click', submitGate);
+            gateInput.addEventListener('keydown', e => { if (e.key === 'Enter') submitGate(); });
+            gateCancel.addEventListener('click', closeGate);
+            gate.addEventListener('click', e => { if (e.target === gate) closeGate(); });
+
+            window.__tsukiGate = { isProtected, unlocked, openGate };
+        })();
+
+        /* ─── Nav link transitions (routes Poetry through the code gate) ─── */
+        document.querySelectorAll('header a[href], .footer-logo, .hero-title a').forEach(link => {
+            link.addEventListener('click', e => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('javascript')) return;
+                e.preventDefault();
+                if (window.__tsukiGate.isProtected(href)) {
+                    window.__tsukiGate.openGate(href);
+                    return;
+                }
+                document.body.classList.add('page-fade-out');
+                setTimeout(() => { window.location.href = href; }, 440);
+            });
+        });
+        const STORIES = [
+            {
+                title: 'अधूरी रात', date: '14 January 2026', lines: [
+                    'उस रात चाँद पूरा था,',
+                    'फिर भी कुछ अधूरा रह गया...',
+                    'वह खामोशी में घुली,',
+                    'सपनों की परछाई में बसी।'
+                ]
+            },
+            {
+                title: 'आख़िरी ख़त', date: '2 March 2026', lines: [
+                    'कुछ ख़त भेजे नहीं जाते,',
+                    'वे उम्रभर दिल में रखे जाते हैं...',
+                    'लिफ़ाफ़े में छुपी यादें',
+                    'बिना नाम के बस रह जाती हैं।'
+                ]
+            },
+            {
+                title: 'बरगद', date: '18 April 2026', lines: [
+                    'पुराने पेड़ सिर्फ़ छाया नहीं देते,',
+                    'वे यादें भी सँभाल कर रखते हैं...',
+                    'जड़ें गहरी, शाखें ऊँची,',
+                    'समय के साए में खड़ी है यह कहानी।'
+                ]
+            },
+            {
+                title: 'मुसाफ़िर', date: '9 June 2026', lines: [
+                    'हर सफ़र मंज़िल तक नहीं पहुँचता,',
+                    'कोई सफ़र हमें ख़ुद तक ले आते हैं...',
+                    'रास्ते अनजाने',
+                    'कभी खुशी के बीच ठहरते हैं।'
+                ]
+            }
+        ];
+        const modal = document.getElementById('modal');
+        const dateEl = document.getElementById('modal-date-el');
+        const titleEl = document.getElementById('modal-title-el');
+        const storyEl = document.getElementById('modal-story');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        let currentStory = 0;
+        let lineTimer = null;
+        function openStory(index) {
+            currentStory = index;
+            renderStory();
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeStory() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function renderStory() {
+            const s = STORIES[currentStory];
+            dateEl.textContent = s.date;
+            titleEl.textContent = s.title;
+            storyEl.innerHTML = '';
+            s.lines.forEach((line, i) => {
+                const span = document.createElement('span');
+                span.className = 'story-line';
+                span.textContent = line;
+                storyEl.appendChild(span);
+                if (i === s.lines.length - 1) {
+                    const blank = document.createElement('span');
+                    blank.className = 'story-line blank';
+                    storyEl.appendChild(blank);
+                }
+            });
+            const lines = storyEl.querySelectorAll('.story-line');
+            lines.forEach((line, i) => {
+                lineTimer = setTimeout(() => {
+                    line.style.opacity = '1';
+                    line.style.transform = 'translateY(0)';
+                }, 560 + i * 85);
+            });
+        }
+        document.querySelectorAll('.story-entry').forEach(card => {
+            card.addEventListener('click', () => {
+                const idx = parseInt(card.getAttribute('data-index'));
+                openStory(idx);
+            });
+        });
+        document.getElementById('modal-close').addEventListener('click', closeStory);
+        btnPrev.addEventListener('click', () => { if (currentStory > 0) { currentStory--; renderStory(); } });
+        btnNext.addEventListener('click', () => { if (currentStory < STORIES.length - 1) { currentStory++; renderStory(); } });
+        document.addEventListener('keydown', e => {
+            if (!modal.classList.contains('open')) return;
+            if (e.key === 'Escape') closeStory();
+            if (e.key === 'ArrowLeft' && currentStory > 0) { currentStory--; renderStory(); }
+            if (e.key === 'ArrowRight' && currentStory < STORIES.length - 1) { currentStory++; renderStory(); }
+        });
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.story-entry').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tsuki 月 — Moon </title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Tsuki 月 is a minimalist sanctuary for poetry, quiet thoughts, and fleeting emotions captured under the silver light of the moon.">
+    <meta name="keywords" content="Tsuki, poetry, minimalist poetry, Japanese aesthetics, moonlit, kavitas, EPs">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* CSS variables for theme consistency */
+        :root {
+            --bg-primary: #171717;
+            --bg-secondary: #2B2B2B;
+            --text-primary: #F5F5F5;
+            --text-muted: #A3A3A3;
+            --text-dim: #737373;
+            --border-subtle: rgba(245, 245, 245, 0.05);
+            --border-hover: rgba(245, 245, 245, 0.15);
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-secondary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a3a3a;
+        }
+
+        /* Cinematic Background Wrapper */
+        .bg-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            overflow: hidden;
+            background-color: var(--bg-primary);
+            pointer-events: none;
+        }
+
+        /* The blurred & darkened moon background */
+        .bg-image {
+            position: absolute;
+            inset: 0;
+            background-image: url("assets/moon.jpg");
+            background-size: cover;
+            background-position: center;
+            filter: blur(14px) brightness(0.38) saturate(0.65);
+            transform: scale(1.08);
+            z-index: -9;
+        }
+
+        /* Semi-transparent charcoal overlay */
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                    rgba(23, 23, 23, 0.65) 0%,
+                    rgba(23, 23, 23, 0.8) 50%,
+                    rgba(23, 23, 23, 0.95) 100%);
+            z-index: -8;
+        }
+
+        /* Animated Mist/Fog Layer (Drifting slowly) */
+        .mist-container {
+            position: fixed;
+            inset: 0;
+            z-index: -7;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0.18;
+        }
+
+        .mist-layer {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(245, 245, 245, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at 80% 40%, rgba(245, 245, 245, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 40% 70%, rgba(245, 245, 245, 0.07) 0%, transparent 60%);
+            filter: blur(60px);
+        }
+
+        .mist-layer-1 {
+            animation: drift-slow 70s linear infinite;
+        }
+
+        .mist-layer-2 {
+            animation: drift-reverse 100s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes drift-slow {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: translate(-5%, 4%) rotate(3deg) scale(1.05);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+        }
+
+        @keyframes drift-reverse {
+            0% {
+                transform: translate(0, 0) rotate(180deg) scale(1.05);
+            }
+
+            50% {
+                transform: translate(4%, -5%) rotate(183deg) scale(1);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(180deg) scale(1.05);
+            }
+        }
+
+        /* Layout Grid & Containers */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* Header / Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(23, 23, 23, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 300;
+            font-size: 20px;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+            letter-spacing: 5px;
+        }
+
+        .logo span {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            position: relative;
+            padding: 6px 0;
+            transition: var(--transition-smooth);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--text-primary);
+            transition: var(--transition-smooth);
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-explore {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            padding: 10px 24px;
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-explore:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero-title-container {
+            position: relative;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 96px;
+            font-weight: 300;
+            letter-spacing: 12px;
+            line-height: 1.1;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .hero h1 span {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 64px;
+            font-weight: 300;
+            color: var(--text-muted);
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .hero .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+            margin-bottom: 48px;
+        }
+
+        .hero .quote-container {
+            max-width: 600px;
+            margin-bottom: 64px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+        }
+
+        .hero .quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            line-height: 1.8;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .hero .quote span {
+            display: block;
+            margin-top: 15px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .hero-action {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+        }
+
+        .btn-large {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 16px 44px;
+            border-radius: 30px;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-large:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Scroll Down Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-dim);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 2s ease 1.5s forwards;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--text-dim), transparent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--text-primary);
+            animation: scroll-line-anim 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        @keyframes scroll-line-anim {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            80% {
+                transform: translateY(100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        /* Fade Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Section Global Styling */
+        section.content-section {
+            padding: 160px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+            font-size: 44px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '月';
+            display: block;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 24px;
+            color: var(--text-dim);
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        /* Selected Poetry Section */
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .poem-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 48px 36px;
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 380px;
+            box-shadow:
+                0 4px 24px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            cursor: pointer;
+        }
+
+        .poem-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-8px);
+            box-shadow:
+                0 12px 40px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .poem-num {
+            font-family: 'Noto Serif Devanagari', 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .poem-content {
+            font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+            font-size: 18px;
+            line-height: 2;
+            color: var(--text-muted);
+            font-style: normal;
+            margin-bottom: 30px;
+        }
+
+        .poem-author {
+            font-family: 'Noto Serif Devanagari', 'Inter', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .poem-card-read {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-dim);
+            transition: var(--transition-smooth);
+        }
+
+        .poem-card-read .arrow {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .poem-card:hover .poem-card-read {
+            color: var(--text-primary);
+        }
+
+        .poem-card:hover .poem-card-read .arrow {
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 992px) {
+            .poems-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .poems-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* Collections / Explore Grid */
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .collection-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 40px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 260px;
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            box-shadow:
+                0 4px 24px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.02), transparent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .collection-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.18);
+            box-shadow:
+                0 12px 40px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .collection-card:hover::before {
+            opacity: 1;
+        }
+
+        .collection-info h3 {
+            font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .collection-info p {
+            font-family: 'Noto Serif Devanagari', 'Inter', sans-serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .collection-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .collection-index {
+            font-size: 12px;
+            color: var(--text-dim);
+            font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+            font-weight: 500;
+        }
+
+        .collection-arrow {
+            font-size: 18px;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .collection-card:hover .collection-arrow {
+            transform: translateX(5px);
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .collections-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        /* EP Feature Section */
+        .ep-feature-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 56px 56px;
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            box-shadow:
+                0 4px 24px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+
+        .ep-feature-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-6px);
+            box-shadow:
+                0 12px 40px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .ep-feature-info {
+            max-width: 620px;
+        }
+
+        .ep-feature-tag {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 18px;
+        }
+
+        .ep-feature-title {
+            font-family: 'Noto Serif JP', 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .ep-feature-title .kanji {
+            display: block;
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            margin-top: 10px;
+        }
+
+        .ep-feature-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--text-muted);
+            margin-top: 22px;
+        }
+
+        .ep-feature-action {
+            flex-shrink: 0;
+        }
+
+        .btn-read-ep {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 16px 36px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: var(--transition-smooth);
+        }
+
+        .ep-feature-card:hover .btn-read-ep {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-hover);
+        }
+
+        .btn-read-ep .arrow {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .ep-feature-card:hover .btn-read-ep .arrow {
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 768px) {
+            .ep-feature-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 40px 32px;
+                gap: 32px;
+            }
+
+            .ep-feature-action {
+                width: 100%;
+            }
+
+            .btn-read-ep {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Philosophy Section */
+        .philosophy-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .philosophy-kanji {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 260px;
+            font-weight: 100;
+            color: rgba(245, 245, 245, 0.02);
+            text-align: center;
+            user-select: none;
+            background: linear-gradient(180deg, rgba(245, 245, 245, 0.05) 0%, transparent 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .philosophy-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .philosophy-text p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .philosophy-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .philosophy-kanji {
+                font-size: 160px;
+            }
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 80px 0;
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .footer-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 24px;
+            letter-spacing: 6px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            font-style: italic;
+            color: var(--text-dim);
+            margin: 10px 0;
+        }
+
+        .copyright {
+            font-size: 11px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        /* Sleek Full-Screen Overlay Modal (Explore popup) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(23, 23, 23, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+            transform: translateY(30px);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .modal-options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .modal-option {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-option span.option-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 16px;
+            color: var(--text-dim);
+        }
+
+        .modal-option:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--border-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 10px;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-close:hover {
+            color: var(--text-primary);
+        }
+
+        .btn-close svg {
+            transition: transform 0.4s ease;
+        }
+
+        .btn-close:hover svg {
+            transform: rotate(90deg);
+        }
+
+        /* ══════════════════════════════════════
+           POEM READING MODAL (Selected Poetry)
+        ══════════════════════════════════════ */
+        .read-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            background: rgba(10, 10, 10, 0);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            pointer-events: none;
+            transition: background 0.55s ease, backdrop-filter 0.55s ease;
+        }
+
+        .read-modal-backdrop.open {
+            background: rgba(10, 10, 10, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            pointer-events: all;
+        }
+
+        .read-modal-panel {
+            position: relative;
+            width: 100%;
+            max-width: 660px;
+            max-height: 88vh;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            padding: 56px 56px 44px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0.86) translateY(24px);
+            opacity: 0;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+        }
+
+        .read-modal-backdrop.open .read-modal-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .read-modal-panel {
+                padding: 36px 28px 32px;
+            }
+        }
+
+        .read-modal-close {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .read-modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .read-modal-close svg {
+            transition: transform 0.4s ease;
+        }
+
+        .read-modal-close:hover svg {
+            transform: rotate(90deg);
+        }
+
+        .read-modal-date {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s;
+        }
+
+        .read-modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.25;
+            margin-top: 12px;
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease 0.28s, transform 0.5s ease 0.28s;
+        }
+
+        .read-modal-divider {
+            width: 48px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            margin-bottom: 32px;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.38s;
+        }
+
+        .read-modal-body {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 8px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .read-modal-body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .read-modal-poem {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--text-muted);
+            line-height: 2.1;
+        }
+
+        .read-poem-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .read-poem-line.blank {
+            height: 0.8em;
+        }
+
+        .read-modal-backdrop.open .read-modal-date,
+        .read-modal-backdrop.open .read-modal-title,
+        .read-modal-backdrop.open .read-modal-divider {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .read-modal-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            opacity: 0;
+            transition: opacity 0.5s ease 0.7s;
+        }
+
+        .read-modal-backdrop.open .read-modal-nav {
+            opacity: 1;
+        }
+
+        .read-nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .read-nav-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .read-nav-btn:disabled {
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .read-nav-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--text-dim);
+        }
+
+        /* ══════════════════════════════════════
+           ACCESS CODE GATE
+        ══════════════════════════════════════ */
+        .code-gate-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: rgba(10, 10, 10, 0);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            pointer-events: none;
+            transition: background 0.5s ease, backdrop-filter 0.5s ease;
+        }
+
+        .code-gate-backdrop.open {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            pointer-events: all;
+        }
+
+        .code-gate-panel {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 44px 36px;
+            text-align: center;
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+
+        .code-gate-backdrop.open .code-gate-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .code-gate-panel.shake {
+            animation: codeShake 0.4s ease;
+        }
+
+        @keyframes codeShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px);
+            }
+
+            40% {
+                transform: translateX(8px);
+            }
+
+            60% {
+                transform: translateX(-6px);
+            }
+
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        .code-gate-icon {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 28px;
+            color: var(--text-dim);
+            margin-bottom: 18px;
+        }
+
+        .code-gate-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .code-gate-desc {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .code-gate-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: var(--text-primary);
+            font-size: 16px;
+            letter-spacing: 6px;
+            text-align: center;
+            text-transform: uppercase;
+            outline: none;
+            transition: var(--transition-smooth);
+            margin-bottom: 8px;
+        }
+
+        .code-gate-input:focus {
+            border-color: var(--border-hover);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .code-gate-error {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #d98c8c;
+            min-height: 16px;
+            margin-bottom: 18px;
+        }
+
+        .code-gate-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .code-gate-submit {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .code-gate-submit:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-hover);
+        }
+
+        .code-gate-cancel {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .code-gate-cancel:hover {
+            color: var(--text-primary);
+        }
+
+        /* Subtle scroll trigger reveal effect class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Page transition fade-out */
+        .page-transition-out {
+            animation: pageFadeOut 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pageFadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Cinematic Background -->
+    <div class="bg-wrapper">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- Drifting Mist Layer -->
+    <div class="mist-container">
+        <div class="mist-layer mist-layer-1"></div>
+        <div class="mist-layer mist-layer-2"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">TSUKI <span>月</span></a>
+            <nav>
+                <a href="#poetry">Selected Poetry</a>
+                <a href="#collections">Collections</a>
+                <a href="ep.html">EP</a>
+                <a href="#philosophy">Philosophy</a>
+            </nav>
+            <button class="btn-explore" onclick="openPopup()">Explore</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+            <div class="hero-title-container">
+                <h1>TSUKI <span>月</span></h1>
+            </div>
+            <div class="subtitle">Between the moon and the morning.</div>
+
+            <div class="quote-container">
+                <div class="quote">
+                    "Some feelings become poems.<br>
+                    Others remain hidden in the mist."
+                    <span>— Scroll to enter</span>
+                </div>
+            </div>
+
+            <div class="hero-action">
+                <button class="btn-large" onclick="openPopup()">See More</button>
+            </div>
+
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- Selected Poetry Section -->
+        <section id="poetry" class="content-section reveal">
+            <div class="container">
+                <h2 class="section-title">Selected Poetry</h2>
+
+                <div class="poems-grid">
+                    <!-- Poem 1 -->
+                    <div class="poem-card" data-poem="0" tabindex="0" role="button"
+                        aria-label="Read poem: The Moon Never Asked">
+                        <div class="poem-num">I / The Moon Never Asked</div>
+                        <div class="poem-content">
+                            The moon never asked<br>
+                            why I kept returning<br>
+                            to the same empty night.<br><br>
+                            It simply waited,<br>
+                            as if silence itself<br>
+                            needed a witness.
+                        </div>
+                        <div class="poem-author">TSUKI ANTHOLOGY <span class="poem-card-read">Read <span
+                                    class="arrow">→</span></span></div>
+                    </div>
+
+                    <!-- Poem 2 -->
+                    <div class="poem-card" data-poem="1" tabindex="0" role="button"
+                        aria-label="Read poem: Between the Rain">
+                        <div class="poem-num">II / Between the Rain</div>
+                        <div class="poem-content">
+                            There is a place<br>
+                            between one raindrop<br>
+                            and the next,<br><br>
+                            where every goodbye<br>
+                            continues forever.
+                        </div>
+                        <div class="poem-author">TSUKI ANTHOLOGY <span class="poem-card-read">Read <span
+                                    class="arrow">→</span></span></div>
+                    </div>
+
+                    <!-- Poem 3 -->
+                    <div class="poem-card" data-poem="2" tabindex="0" role="button"
+                        aria-label="Read poem: The Last Page">
+                        <div class="poem-num">III / The Last Page</div>
+                        <div class="poem-content">
+                            Every story believes<br>
+                            it deserves an ending.<br><br>
+                            Mine did not.<br>
+                            It asked only<br>
+                            for another page.
+                        </div>
+                        <div class="poem-author">TSUKI ANTHOLOGY <span class="poem-card-read">Read <span
+                                    class="arrow">→</span></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collections Section -->
+        <section id="collections" class="content-section reveal">
+            <div class="container">
+                <h2 class="section-title">Collections</h2>
+
+                <div class="collections-grid">
+                    <!-- Collection 1: Stories -->
+                    <a href="stories.html" class="collection-card">
+                        <div class="collection-info">
+                            <h3>Stories</h3>
+                            <p>हर कहानी अपने शब्दों से नहीं,<br>
+                                अपने मौन से भी कुछ कहती है। <br>
+                                जो दिखाई देता है, वह केवल शुरुआत होती है</p>
+                        </div>
+                        <div class="collection-footer">
+                            <span class="collection-index">भाग I</span>
+                            <span class="collection-arrow">→</span>
+                        </div>
+                    </a>
+
+                    <!-- Collection 2: Poetry -->
+                    <a href="poetry.html" class="collection-card">
+                        <div class="collection-info">
+                            <h3>Poetry's</h3>
+                            <p>शब्दों में छिपी<br>
+                                अनकही कहानियाँ।<br>
+                                हर रचना एक सफ़र,<br>
+                                हर पंक्ति एक संसार।</p>
+                        </div>
+                        <div class="collection-footer">
+                            <span class="collection-index">भाग II</span>
+                            <span class="collection-arrow">→</span>
+                        </div>
+                    </a>
+
+                    <!-- Collection 3: EP's -->
+                    <a href="ep.html" class="collection-card">
+                        <div class="collection-info">
+                            <h3>EP's</h3>
+                            <p>यह संगीत नहीं है।<br><br>
+                                यह परस्पर जुड़ी हुई<br>
+                                कविताओं की एक श्रृंखला है,<br>
+                                जहाँ हर अध्याय<br>
+                                अगली भावना तक ले जाता है।</p>
+                        </div>
+                        <div class="collection-footer">
+                            <span class="collection-index">भाग III</span>
+                            <span class="collection-arrow">→</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section id="philosophy" class="content-section reveal">
+            <div class="container">
+                <div class="philosophy-layout">
+                    <div class="philosophy-kanji">
+                        月
+                    </div>
+                    <div class="philosophy-text">
+                        <h3>The Philosophy of Tsuki</h3>
+                        <p>The word <strong>Tsuki (月)</strong> represents the moon in Japanese—a symbol of reflection,
+                            change, and quiet illumination. We believe that some of the most profound truths are those
+                            spoken in whispers, in the spaces between the words, or left behind in the fog.</p>
+                        <p>Our goal is to create a digital sanctuary. A place where you can slow down, watch the mist
+                            drift, and read verses that echo your own quiet hours. We hope you find comfort in the
+                            silver light.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-wrapper">
+            <a href="#" class="footer-logo">TSUKI 月</a>
+            <div class="footer-links">
+                <a href="#poetry">Selected Poetry</a>
+                <a href="#collections">Collections</a>
+                <a href="ep.html">EP</a>
+                <a href="#philosophy">Philosophy</a>
+            </div>
+            <div class="footer-quote">"Written under the silver moon, read in silence."</div>
+            <div class="copyright">&copy; Tsuki | Rights Reserved by [
+                ऋतम</div>
+        </div>
+    </footer>
+
+    <!-- Sleek Overlay Popup (Explore) -->
+    <div class="modal-overlay" id="popup">
+        <div class="modal-content">
+            <h2>Explore</h2>
+            <div class="modal-options">
+                <a href="poetry.html" class="modal-option">
+                    <span>Poetry</span>
+                    <span class="option-num">I</span>
+                </a>
+                <a href="stories.html" class="modal-option">
+                    <span>Stories</span>
+                    <span class="option-num">II</span>
+                </a>
+                <a href="ep.html" class="modal-option">
+                    <span>EP's</span>
+                    <span class="option-num">III</span>
+                </a>
+            </div>
+            <button class="btn-close" onclick="closePopup()">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Poem Reading Modal (Selected Poetry) -->
+    <div class="read-modal-backdrop" id="poem-read-modal" role="dialog" aria-modal="true"
+        aria-labelledby="read-modal-title-el">
+        <div class="read-modal-panel" id="read-modal-panel">
+            <button class="read-modal-close" id="read-modal-close" aria-label="Close poem">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                Close
+            </button>
+
+            <span class="read-modal-date" id="read-modal-date-el"></span>
+            <h2 class="read-modal-title" id="read-modal-title-el"></h2>
+            <div class="read-modal-divider" id="read-modal-divider"></div>
+
+            <div class="read-modal-body" id="read-modal-body">
+                <div class="read-modal-poem" id="read-modal-poem"></div>
+            </div>
+
+            <nav class="read-modal-nav" aria-label="Poem navigation">
+                <button class="read-nav-btn" id="read-btn-prev" aria-label="Previous poem">← Previous</button>
+                <span class="read-nav-dot" aria-hidden="true"></span>
+                <button class="read-nav-btn" id="read-btn-next" aria-label="Next poem">Next →</button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Access Code Gate Modal -->
+    <div class="code-gate-backdrop" id="code-gate">
+        <div class="code-gate-panel" id="code-gate-panel">
+            <div class="code-gate-icon">月</div>
+            <div class="code-gate-title">PassKey |パスキ| पासकोड
+            </div>
+            <div class="code-gate-desc">Umm.. Its a bit weird but yeah "Locked.."</div>
+            <input type="text" class="code-gate-input" id="code-gate-input" maxlength="12" autocomplete="off"
+                placeholder="• • • • •">
+            <div class="code-gate-error" id="code-gate-error"></div>
+            <div class="code-gate-actions">
+                <button class="code-gate-cancel" id="code-gate-cancel">Cancel</button>
+                <button class="code-gate-submit" id="code-gate-submit">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript logic -->
+    <script>
+        /* ─── Access Code Gate ─── */
+        (function () {
+            const GATE_CODE = 'AINA';
+            const gate = document.getElementById('code-gate');
+            const gatePanel = document.getElementById('code-gate-panel');
+            const gateInput = document.getElementById('code-gate-input');
+            const gateError = document.getElementById('code-gate-error');
+            const gateSubmit = document.getElementById('code-gate-submit');
+            const gateCancel = document.getElementById('code-gate-cancel');
+            let pendingHref = null;
+
+            function isProtected(href) {
+                return href === 'stories.html' || href === 'poetry.html';
+            }
+
+            function unlocked() {
+                return sessionStorage.getItem('tsuki_aina_unlocked') === 'true';
+            }
+
+            function openGate(href) {
+                pendingHref = href;
+                gateInput.value = '';
+                gateError.textContent = '';
+                gate.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => gateInput.focus(), 300);
+            }
+
+            function closeGate() {
+                gate.classList.remove('open');
+                document.body.style.overflow = '';
+                pendingHref = null;
+            }
+
+            function proceed(href) {
+                document.body.classList.add('page-transition-out');
+                setTimeout(() => { window.location.href = href; }, 440);
+            }
+
+            function submitGate() {
+                const val = gateInput.value.trim().toUpperCase();
+                if (val === GATE_CODE) {
+                    const dest = pendingHref;
+                    closeGate();
+                    proceed(dest);
+                } else {
+                    gateError.textContent = 'Incorrect code. Try again.';
+                    gatePanel.classList.remove('shake');
+                    void gatePanel.offsetWidth;
+                    gatePanel.classList.add('shake');
+                    gateInput.value = '';
+                    gateInput.focus();
+                }
+            }
+
+            gateSubmit.addEventListener('click', submitGate);
+            gateInput.addEventListener('keydown', e => { if (e.key === 'Enter') submitGate(); });
+            gateCancel.addEventListener('click', closeGate);
+            gate.addEventListener('click', e => { if (e.target === gate) closeGate(); });
+
+            window.__tsukiGate = { isProtected, unlocked, openGate };
+        })();
+
+        // Modal functions (Explore popup)
+        function openPopup() {
+            document.getElementById("popup").classList.add("active");
+            document.body.style.overflow = "hidden"; // Prevent scrolling behind modal
+        }
+
+        // Close modal
+        function closePopup() {
+            document.getElementById("popup").classList.remove("active");
+            document.body.style.overflow = ""; // Restore scrolling
+        }
+
+        // Close modal when clicking outside content
+        document.getElementById("popup").addEventListener("click", function (e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+
+        // Gate the Explore popup's Poetry / Stories options
+        document.querySelectorAll('#popup .modal-option').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const dest = this.getAttribute('href');
+                if (!dest) return;
+                if (window.__tsukiGate.isProtected(dest)) {
+                    e.preventDefault();
+                    closePopup();
+                    window.__tsukiGate.openGate(dest);
+                }
+            });
+        });
+
+        /* ─── Selected Poetry Data ─── */
+        const HOME_POEMS = [
+            {
+                tag: 'I',
+                title: 'The Moon Never Asked',
+                lines: [
+                    'The moon never asked why I kept returning',
+                    'to the same empty night.',
+                    '',
+                    'It simply waited,',
+                    'as if silence itself needed a witness.',
+                    '',
+                    'The rain wrote names upon the earth,',
+                    'only to wash them away before morning arrived.',
+                    '',
+                    'I wondered if memories were made to be forgotten.',
+                    'But every forgotten thing left behind a shape of its own.',
+                    '',
+                    'Years passed. The sky changed. The seasons changed.',
+                    'Even my reflection became someone I barely recognized.',
+                    '',
+                    'Yet the moon looked exactly the same.',
+                    '',
+                    'Perhaps that is why lonely people keep looking upward—',
+                    'not because the moon can answer them,',
+                    'but because it never asks them to explain their sorrow.'
+                ]
+            },
+            {
+                tag: 'II',
+                title: 'Between the Rain',
+                lines: [
+                    'There is a place between one raindrop and the next,',
+                    'where every goodbye continues forever.',
+                    '',
+                    'I lived there for longer than I care to admit.',
+                    '',
+                    'People believed I was waiting for you.',
+                    'The truth was quieter.',
+                    '',
+                    'I was waiting for the version of myself',
+                    'that existed before your absence became my home.',
+                    '',
+                    'One evening, the rain stopped.',
+                    'Nothing magical happened.',
+                    'No footsteps. No reunion.',
+                    'Only silence.',
+                    '',
+                    'And somehow, that silence felt less like loneliness',
+                    'and more like peace.'
+                ]
+            },
+            {
+                tag: 'III',
+                title: 'The Last Page',
+                lines: [
+                    'Every story believes it deserves an ending.',
+                    'Mine did not.',
+                    '',
+                    'It asked only for another page.',
+                    'Another night. Another moon.',
+                    'Another chance to leave one sentence unfinished.',
+                    '',
+                    'Perhaps that is what love becomes after enough time—',
+                    'not possession, not longing,',
+                    'but a quiet place inside the heart',
+                    'where someone continues to exist without asking to be remembered.',
+                    '',
+                    'So I closed the book,',
+                    'not because the story had ended,',
+                    'but because I finally understood',
+                    'that some pages are meant to remain unread.'
+                ]
+            }
+        ];
+
+        let currentHomePoem = 0;
+        const readModal = document.getElementById('poem-read-modal');
+        const readDateEl = document.getElementById('read-modal-date-el');
+        const readTitleEl = document.getElementById('read-modal-title-el');
+        const readPoemEl = document.getElementById('read-modal-poem');
+        const readBodyEl = document.getElementById('read-modal-body');
+        const readBtnPrev = document.getElementById('read-btn-prev');
+        const readBtnNext = document.getElementById('read-btn-next');
+        let readLineTimer = null;
+
+        function openHomePoem(index) {
+            currentHomePoem = index;
+            renderHomePoem();
+            readModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderHomePoem() {
+            const p = HOME_POEMS[currentHomePoem];
+            readDateEl.textContent = p.tag + ' — Tsuki Anthology';
+            readTitleEl.textContent = p.title;
+
+            readPoemEl.innerHTML = '';
+            if (readLineTimer) clearTimeout(readLineTimer);
+            readBodyEl.scrollTop = 0;
+
+            readBtnPrev.disabled = currentHomePoem === 0;
+            readBtnNext.disabled = currentHomePoem === HOME_POEMS.length - 1;
+
+            p.lines.forEach(line => {
+                const span = document.createElement('span');
+                span.className = 'read-poem-line' + (line === '' ? ' blank' : '');
+                span.textContent = line || '\u00A0';
+                readPoemEl.appendChild(span);
+            });
+
+            const lines = readPoemEl.querySelectorAll('.read-poem-line');
+            lines.forEach((line, i) => {
+                readLineTimer = setTimeout(() => {
+                    line.style.opacity = '1';
+                    line.style.transform = 'translateY(0)';
+                }, 560 + i * 85);
+            });
+        }
+
+        function closeHomePoemModal() {
+            readModal.classList.remove('open');
+            setTimeout(() => {
+                document.body.style.overflow = '';
+                readPoemEl.innerHTML = '';
+            }, 550);
+        }
+
+        document.getElementById('read-modal-close').addEventListener('click', closeHomePoemModal);
+
+        readModal.addEventListener('click', e => {
+            if (e.target === readModal) closeHomePoemModal();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (!readModal.classList.contains('open')) return;
+            if (e.key === 'Escape') closeHomePoemModal();
+            if (e.key === 'ArrowLeft' && currentHomePoem > 0) { currentHomePoem--; renderHomePoem(); }
+            if (e.key === 'ArrowRight' && currentHomePoem < HOME_POEMS.length - 1) { currentHomePoem++; renderHomePoem(); }
+        });
+
+        readBtnPrev.addEventListener('click', () => { if (currentHomePoem > 0) { currentHomePoem--; renderHomePoem(); } });
+        readBtnNext.addEventListener('click', () => { if (currentHomePoem < HOME_POEMS.length - 1) { currentHomePoem++; renderHomePoem(); } });
+
+        document.querySelectorAll('.poem-card').forEach(card => {
+            card.addEventListener('click', () => openHomePoem(+card.dataset.poem));
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openHomePoem(+card.dataset.poem);
+                }
+            });
+        });
+
+        // Simple Intersection Observer to fade in elements as we scroll
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const observerOptions = {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                    observer.unobserve(entry.target); // Only trigger once
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Smooth page transition on collection card clicks
+        document.querySelectorAll('.collection-card, .ep-feature-card').forEach(card => {
+            card.addEventListener('click', function (e) {
+                const dest = this.getAttribute('href');
+                if (!dest || dest === 'javascript:void(0)') return;
+                e.preventDefault();
+                if (window.__tsukiGate.isProtected(dest)) {
+                    window.__tsukiGate.openGate(dest);
+                    return;
+                }
+                document.body.classList.add('page-transition-out');
+                setTimeout(() => { window.location.href = dest; }, 440);
+            });
+        });
+    </script>
+</body>
+
+</html>

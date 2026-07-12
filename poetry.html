@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poetry — Tsuki 月</title>
+    <meta name="description" content="A quiet anthology of Hindi poetry. Words that chose to become poems.">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ── Variables ── */
+        :root {
+            --bg-primary: #171717;
+            --bg-secondary: #2B2B2B;
+            --text-primary: #F5F5F5;
+            --text-muted: #A3A3A3;
+            --text-dim: #737373;
+            --border-subtle: rgba(245, 245, 245, 0.06);
+            --border-hover: rgba(245, 245, 245, 0.18);
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-bg-hover: rgba(255, 255, 255, 0.07);
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ── Reset ── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-secondary);
+            border-radius: 3px;
+        }
+
+        /* ══════════════════════════════════════
+           CINEMATIC BACKGROUND
+        ══════════════════════════════════════ */
+        .bg-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            overflow: hidden;
+            background: var(--bg-primary);
+            pointer-events: none;
+        }
+
+        .bg-image {
+            position: absolute;
+            inset: 0;
+            background: url("assets/moon.jpg") center / cover no-repeat;
+            filter: blur(14px) brightness(0.38) saturate(0.65);
+            transform: scale(1.08);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                    rgba(23, 23, 23, 0.65) 0%,
+                    rgba(23, 23, 23, 0.82) 50%,
+                    rgba(23, 23, 23, 0.96) 100%);
+        }
+
+        /* ══════════════════════════════════════
+           ANIMATED MIST
+        ══════════════════════════════════════ */
+        .mist-container {
+            position: fixed;
+            inset: 0;
+            z-index: -7;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0.18;
+        }
+
+        .mist-layer {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(245, 245, 245, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at 80% 40%, rgba(245, 245, 245, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 40% 70%, rgba(245, 245, 245, 0.07) 0%, transparent 60%);
+            filter: blur(60px);
+        }
+
+        .mist-1 {
+            animation: drift-slow 70s linear infinite;
+        }
+
+        .mist-2 {
+            animation: drift-rev 100s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes drift-slow {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: translate(-5%, 4%) rotate(3deg) scale(1.05);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+        }
+
+        @keyframes drift-rev {
+            0% {
+                transform: translate(0, 0) rotate(180deg) scale(1.05);
+            }
+
+            50% {
+                transform: translate(4%, -5%) rotate(183deg) scale(1);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(180deg) scale(1.05);
+            }
+        }
+
+        /* ══════════════════════════════════════
+           NAVBAR
+        ══════════════════════════════════════ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(23, 23, 23, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 300;
+            font-size: 20px;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+            letter-spacing: 5px;
+        }
+
+        .logo span {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            position: relative;
+            padding: 6px 0;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: var(--text-primary);
+        }
+
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .btn-explore {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            padding: 10px 24px;
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-explore:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+        }
+
+        /* ══════════════════════════════════════
+           CONTAINER
+        ══════════════════════════════════════ */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* ══════════════════════════════════════
+           HERO
+        ══════════════════════════════════════ */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 100px;
+            font-weight: 300;
+            letter-spacing: 16px;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            opacity: 0;
+            animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 520px;
+            margin-top: 28px;
+            opacity: 0;
+            animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+        }
+
+        .hero-moon {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--text-dim);
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            opacity: 0;
+            animation: fadeIn 2s ease 1.4s forwards;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--text-dim), transparent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--text-primary);
+            animation: slideLine 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        @keyframes slideLine {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            80% {
+                transform: translateY(100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        /* ══════════════════════════════════════
+           POETRY CARDS SECTION
+        ══════════════════════════════════════ */
+        .poems-section {
+            padding: 120px 0 160px;
+        }
+
+        .section-label {
+            text-align: center;
+            margin-bottom: 70px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .section-label.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-label h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .section-label::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--text-dim), transparent);
+            margin: 18px auto 0;
+        }
+
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        @media (max-width: 768px) {
+            .poems-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── Card ── */
+        .poem-entry {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 44px 40px 36px;
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow:
+                0 4px 24px rgba(0, 0, 0, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .poem-entry.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .poem-entry:hover {
+            background: var(--glass-bg-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-7px);
+            box-shadow:
+                0 16px 44px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.13);
+        }
+
+        .card-date {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .card-title {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 34px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .card-preview {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .card-read {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-top: 8px;
+            transition: var(--transition);
+        }
+
+        .card-read .arrow {
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .poem-entry:hover .card-read {
+            color: var(--text-primary);
+        }
+
+        .poem-entry:hover .card-read .arrow {
+            transform: translateX(5px);
+        }
+
+        /* staggered card reveal delay */
+        .poem-entry:nth-child(1) {
+            transition-delay: 0s;
+        }
+
+        .poem-entry:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+
+        .poem-entry:nth-child(3) {
+            transition-delay: 0.2s;
+        }
+
+        .poem-entry:nth-child(4) {
+            transition-delay: 0.3s;
+        }
+
+        /* ══════════════════════════════════════
+           READING MODAL
+        ══════════════════════════════════════ */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(10, 10, 10, 0);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            pointer-events: none;
+            transition:
+                background 0.55s ease,
+                backdrop-filter 0.55s ease;
+        }
+
+        .modal-backdrop.open {
+            background: rgba(10, 10, 10, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            pointer-events: all;
+        }
+
+        .modal-panel {
+            position: relative;
+            width: 100%;
+            max-width: 660px;
+            max-height: 88vh;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            box-shadow:
+                0 24px 80px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            padding: 56px 56px 44px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            overflow: hidden;
+            transform: scale(0.86) translateY(24px);
+            opacity: 0;
+            transition:
+                transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.45s ease;
+        }
+
+        .modal-backdrop.open .modal-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .modal-panel {
+                padding: 36px 28px 32px;
+            }
+        }
+
+        /* close button */
+        .modal-close {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .modal-close svg {
+            transition: transform 0.4s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-close:hover svg {
+            transform: rotate(90deg);
+        }
+
+        /* modal header */
+        .modal-date {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s;
+        }
+
+        .modal-title {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 42px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-top: 12px;
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease 0.28s, transform 0.5s ease 0.28s;
+        }
+
+        /* divider */
+        .modal-divider {
+            width: 48px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            margin-bottom: 32px;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.38s;
+        }
+
+        /* scrollable poem body */
+        .modal-body {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 8px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .modal-body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .modal-poem {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--text-muted);
+            line-height: 2.2;
+        }
+
+        /* line-by-line reveal */
+        .poem-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .poem-line.blank {
+            height: 0.8em;
+        }
+
+        .modal-backdrop.open .modal-date,
+        .modal-backdrop.open .modal-title,
+        .modal-backdrop.open .modal-divider {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* bottom nav */
+        .modal-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            opacity: 0;
+            transition: opacity 0.5s ease 0.7s;
+        }
+
+        .modal-backdrop.open .modal-nav {
+            opacity: 1;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .nav-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--text-dim);
+        }
+
+        /* ══════════════════════════════════════
+           FOOTER
+        ══════════════════════════════════════ */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 60px 0;
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 20px;
+            letter-spacing: 6px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        /* ══════════════════════════════════════
+           KEYFRAMES
+        ══════════════════════════════════════ */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* page-fade-in on load */
+        body {
+            animation: bodyIn 0.8s ease forwards;
+        }
+
+        @keyframes bodyIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ══════════════════════════════════════
+           ACCESS CODE GATE
+        ══════════════════════════════════════ */
+        .code-gate-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: rgba(10, 10, 10, 0);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            pointer-events: none;
+            transition: background 0.5s ease, backdrop-filter 0.5s ease;
+        }
+
+        .code-gate-backdrop.open {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            pointer-events: all;
+        }
+
+        .code-gate-panel {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 44px 36px;
+            text-align: center;
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+
+        .code-gate-backdrop.open .code-gate-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .code-gate-panel.shake {
+            animation: codeShake 0.4s ease;
+        }
+
+        @keyframes codeShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px);
+            }
+
+            40% {
+                transform: translateX(8px);
+            }
+
+            60% {
+                transform: translateX(-6px);
+            }
+
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        .code-gate-icon {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 28px;
+            color: var(--text-dim);
+            margin-bottom: 18px;
+        }
+
+        .code-gate-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .code-gate-desc {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .code-gate-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: var(--text-primary);
+            font-size: 16px;
+            letter-spacing: 6px;
+            text-align: center;
+            text-transform: uppercase;
+            outline: none;
+            transition: var(--transition);
+            margin-bottom: 8px;
+        }
+
+        .code-gate-input:focus {
+            border-color: var(--border-hover);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .code-gate-error {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #d98c8c;
+            min-height: 16px;
+            margin-bottom: 18px;
+        }
+
+        .code-gate-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .code-gate-submit {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .code-gate-submit:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-hover);
+        }
+
+        .code-gate-cancel {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 12px;
+            transition: var(--transition);
+        }
+
+        .code-gate-cancel:hover {
+            color: var(--text-primary);
+        }
+
+        /* page-transition-out */
+        .page-transition-out {
+            animation: pageOut 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pageOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══ BACKGROUND ═══ -->
+    <div class="bg-wrapper">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- ═══ MIST ═══ -->
+    <div class="mist-container">
+        <div class="mist-layer mist-1"></div>
+        <div class="mist-layer mist-2"></div>
+    </div>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo" id="logo-link">TSUKI <span>月</span></a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="poetry.html" class="active">Poetry</a>
+                <a href="stories.html">Stories</a>
+                <a href="episodes.html">EP's</a>
+            </nav>
+            <button class="btn-explore" onclick="window.location.href='index.html'">Explore</button>
+        </div>
+    </header>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+        <p class="hero-badge">Tsuki Anthology</p>
+        <h1 class="hero-title">POETRY</h1>
+        <p class="hero-subtitle">
+            "Not every feeling seeks a voice.<br>
+            Some choose to become poems."
+        </p>
+        <div class="hero-moon">月</div>
+
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ═══ POEMS SECTION ═══ -->
+    <main>
+        <section class="poems-section">
+            <div class="container">
+
+                <div class="section-label" id="section-label">
+                    <h2>Selected Verses</h2>
+                </div>
+
+                <div class="poems-grid" id="poems-grid">
+
+                    <!-- Card 1 -->
+                    <div class="poem-entry" data-poem="0" tabindex="0" role="button" aria-label="Read poem: ख़ामोशी">
+                        <span class="card-date">14 February 2026</span>
+                        <h2 class="card-title">ख़ामोशी</h2>
+                        <p class="card-preview">"कुछ बातें कभी कही नहीं जातीं..."</p>
+                        <span class="card-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="poem-entry" data-poem="1" tabindex="0" role="button" aria-label="Read poem: बारिश">
+                        <span class="card-date">3 March 2026</span>
+                        <h2 class="card-title">बारिश</h2>
+                        <p class="card-preview">"हर बारिश अपने साथ एक याद लाती है..."</p>
+                        <span class="card-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="poem-entry" data-poem="2" tabindex="0" role="button" aria-label="Read poem: चाँद">
+                        <span class="card-date">12 April 2026</span>
+                        <h2 class="card-title">चाँद</h2>
+                        <p class="card-preview">"कुछ रातें चाँद से ज़्यादा ख़ामोश होती हैं..."</p>
+                        <span class="card-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="poem-entry" data-poem="3" tabindex="0" role="button" aria-label="Read poem: दरमियाँ">
+                        <span class="card-date">27 May 2026</span>
+                        <h2 class="card-title">दरमियाँ</h2>
+                        <p class="card-preview">"दो लोगों के बीच सबसे लंबा रास्ता कभी-कभी एक ख़ामोशी होती है..."</p>
+                        <span class="card-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+        <div class="container">
+            <a href="index.html" class="footer-logo" id="footer-logo">TSUKI 月</a>
+            <p class="footer-copy">&copy; 2026 Tsuki. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════
+         READING MODAL
+    ═══════════════════════════════════════════════ -->
+    <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-el">
+
+        <div class="modal-panel" id="modal-panel">
+
+            <!-- Close -->
+            <button class="modal-close" id="modal-close" aria-label="Close poem">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                Close
+            </button>
+
+            <!-- Header (animated in CSS) -->
+            <span class="modal-date" id="modal-date-el"></span>
+            <h2 class="modal-title" id="modal-title-el"></h2>
+            <div class="modal-divider" id="modal-divider"></div>
+
+            <!-- Poem body -->
+            <div class="modal-body" id="modal-body">
+                <div class="modal-poem" id="modal-poem"></div>
+            </div>
+
+            <!-- Prev / Next -->
+            <nav class="modal-nav" aria-label="Poem navigation">
+                <button class="nav-btn" id="btn-prev" aria-label="Previous poem">← Previous</button>
+                <span class="nav-dot" aria-hidden="true"></span>
+                <button class="nav-btn" id="btn-next" aria-label="Next poem">Next →</button>
+            </nav>
+
+        </div>
+    </div>
+
+    <!-- Access Code Gate Modal -->
+    <div class="code-gate-backdrop" id="code-gate">
+        <div class="code-gate-panel" id="code-gate-panel">
+            <div class="code-gate-icon">月</div>
+            <div class="code-gate-title">Access Code</div>
+            <div class="code-gate-desc">This chapter is sealed. Enter the code to continue.</div>
+            <input type="text" class="code-gate-input" id="code-gate-input" maxlength="12" autocomplete="off"
+                placeholder="• • • • •">
+            <div class="code-gate-error" id="code-gate-error"></div>
+            <div class="code-gate-actions">
+                <button class="code-gate-cancel" id="code-gate-cancel">Cancel</button>
+                <button class="code-gate-submit" id="code-gate-submit">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ JAVASCRIPT ═══ -->
+    <script>
+        /* ─── Access Code Gate ─── */
+        (function () {
+            const GATE_CODE = 'AINA';
+            const gate = document.getElementById('code-gate');
+            const gatePanel = document.getElementById('code-gate-panel');
+            const gateInput = document.getElementById('code-gate-input');
+            const gateError = document.getElementById('code-gate-error');
+            const gateSubmit = document.getElementById('code-gate-submit');
+            const gateCancel = document.getElementById('code-gate-cancel');
+            let pendingHref = null;
+
+            function isProtected(href) {
+                return href === 'stories.html' || href === 'poetry.html';
+            }
+
+            function unlocked() {
+                return sessionStorage.getItem('tsuki_aina_unlocked') === 'true';
+            }
+
+            function openGate(href) {
+                pendingHref = href;
+                gateInput.value = '';
+                gateError.textContent = '';
+                gate.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => gateInput.focus(), 300);
+            }
+
+            function closeGate() {
+                gate.classList.remove('open');
+                document.body.style.overflow = '';
+                pendingHref = null;
+            }
+
+            function proceed(href) {
+                document.body.classList.add('page-transition-out');
+                setTimeout(() => { window.location.href = href; }, 440);
+            }
+
+            function submitGate() {
+                const val = gateInput.value.trim().toUpperCase();
+                if (val === GATE_CODE) {
+                    sessionStorage.setItem('tsuki_aina_unlocked', 'true');
+                    const dest = pendingHref;
+                    closeGate();
+                    proceed(dest);
+                } else {
+                    gateError.textContent = 'Incorrect code. Try again.';
+                    gatePanel.classList.remove('shake');
+                    void gatePanel.offsetWidth;
+                    gatePanel.classList.add('shake');
+                    gateInput.value = '';
+                    gateInput.focus();
+                }
+            }
+
+            gateSubmit.addEventListener('click', submitGate);
+            gateInput.addEventListener('keydown', e => { if (e.key === 'Enter') submitGate(); });
+            gateCancel.addEventListener('click', closeGate);
+            gate.addEventListener('click', e => { if (e.target === gate) closeGate(); });
+
+            window.__tsukiGate = { isProtected, unlocked, openGate };
+        })();
+
+        /* ─── Poem Data ─── */
+        const POEMS = [
+            {
+                title: 'ख़ामोशी',
+                date: '14 February 2026',
+                lines: [
+                    'कुछ बातें कभी कही नहीं जातीं,',
+                    'वो दिल में ही रह जाती हैं।',
+                    '',
+                    'शब्दों के बीच की ख़ामोशी में',
+                    'सबसे गहरी बात छिपी होती है।',
+                    '',
+                    'जो कह दिया, वो कम था।',
+                    'जो अनकहा रहा, वो सब था।',
+                    '',
+                    'ख़ामोशी कोई शून्य नहीं —',
+                    'यह वो भाषा है',
+                    'जो सिर्फ़ दिल समझता है।'
+                ]
+            },
+            {
+                title: 'बारिश',
+                date: '3 March 2026',
+                lines: [
+                    'हर बारिश अपने साथ एक याद लाती है,',
+                    'भीगी सड़कों पर पुरानी बातें।',
+                    '',
+                    'खिड़की के शीशे पर उँगली फिराते हुए',
+                    'तुम्हें याद करना।',
+                    '',
+                    'पानी की बूँदें गिनते-गिनते',
+                    'मैं खो जाता हूँ उन लम्हों में',
+                    'जो अब सिर्फ़ यादें हैं।',
+                    '',
+                    'बारिश रुक जाती है।',
+                    'याद नहीं।'
+                ]
+            },
+            {
+                title: 'चाँद',
+                date: '12 April 2026',
+                lines: [
+                    'कुछ रातें चाँद से ज़्यादा ख़ामोश होती हैं,',
+                    'जब रोशनी भी कुछ नहीं कहती।',
+                    '',
+                    'आसमान भरा हो तारों से,',
+                    'फिर भी दिल खाली लगे।',
+                    '',
+                    'चाँद तकता रहता है',
+                    'और मैं उसे।',
+                    '',
+                    'हम दोनों के बीच',
+                    'बस एक अधूरी बात —',
+                    '',
+                    'जो न उसने कही,',
+                    'न मैंने।'
+                ]
+            },
+            {
+                title: 'दरमियाँ',
+                date: '27 May 2026',
+                lines: [
+                    'दो लोगों के बीच सबसे लंबा रास्ता',
+                    'कभी-कभी एक ख़ामोशी होती है।',
+                    '',
+                    'न फ़ासला, न दूरी —',
+                    'बस एक अनकही बात',
+                    'जो दोनों के बीच रुकी हुई है।',
+                    '',
+                    'पास होकर भी दूर,',
+                    'दूर होकर भी पास।',
+                    '',
+                    'यही दरमियाँ है —',
+                    'यही हम हैं।'
+                ]
+            }
+        ];
+
+        /* ─── State ─── */
+        let currentPoem = 0;
+        const modal = document.getElementById('modal');
+        const dateEl = document.getElementById('modal-date-el');
+        const titleEl = document.getElementById('modal-title-el');
+        const poemEl = document.getElementById('modal-poem');
+        const bodyEl = document.getElementById('modal-body');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        let lineTimer = null;
+
+        /* ─── Open Modal ─── */
+        function openPoem(index) {
+            currentPoem = index;
+            renderPoem();
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        /* ─── Render Poem ─── */
+        function renderPoem() {
+            const p = POEMS[currentPoem];
+            dateEl.textContent = p.date;
+            titleEl.textContent = p.title;
+
+            // clear previous
+            poemEl.innerHTML = '';
+            if (lineTimer) clearTimeout(lineTimer);
+            bodyEl.scrollTop = 0;
+
+            // update nav
+            btnPrev.disabled = currentPoem === 0;
+            btnNext.disabled = currentPoem === POEMS.length - 1;
+
+            // build lines
+            p.lines.forEach(line => {
+                const span = document.createElement('span');
+                span.className = 'poem-line' + (line === '' ? ' blank' : '');
+                span.textContent = line || '\u00A0';
+                poemEl.appendChild(span);
+            });
+
+            // staggered reveal — starts after panel opens (≈ 550ms)
+            const lines = poemEl.querySelectorAll('.poem-line');
+            lines.forEach((line, i) => {
+                lineTimer = setTimeout(() => {
+                    line.style.opacity = '1';
+                    line.style.transform = 'translateY(0)';
+                }, 560 + i * 85);
+            });
+        }
+
+        /* ─── Close Modal ─── */
+        function closeModal() {
+            modal.classList.remove('open');
+            setTimeout(() => {
+                document.body.style.overflow = '';
+                poemEl.innerHTML = '';
+            }, 550);
+        }
+
+        /* ─── Listeners ─── */
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+
+        // close on backdrop click
+        modal.addEventListener('click', e => {
+            if (e.target === modal) closeModal();
+        });
+
+        // keyboard nav
+        document.addEventListener('keydown', e => {
+            if (!modal.classList.contains('open')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft' && currentPoem > 0) { currentPoem--; renderPoem(); }
+            if (e.key === 'ArrowRight' && currentPoem < POEMS.length - 1) { currentPoem++; renderPoem(); }
+        });
+
+        btnPrev.addEventListener('click', () => { if (currentPoem > 0) { currentPoem--; renderPoem(); } });
+        btnNext.addEventListener('click', () => { if (currentPoem < POEMS.length - 1) { currentPoem++; renderPoem(); } });
+
+        // card clicks
+        document.querySelectorAll('.poem-entry').forEach(card => {
+            card.addEventListener('click', () => openPoem(+card.dataset.poem));
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') openPoem(+card.dataset.poem);
+            });
+        });
+
+        /* ─── Scroll Reveal ─── */
+        const revealEls = document.querySelectorAll('.section-label, .poem-entry');
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => obs.observe(el));
+
+        /* ─── Smooth nav transitions ─── */
+        document.querySelectorAll('a[href]').forEach(link => {
+            link.addEventListener('click', e => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('javascript')) return;
+                e.preventDefault();
+                if (window.__tsukiGate.isProtected(href) && !window.__tsukiGate.unlocked()) {
+                    window.__tsukiGate.openGate(href);
+                    return;
+                }
+                document.body.classList.add('page-transition-out');
+                setTimeout(() => { window.location.href = href; }, 440);
+            });
+        });
+    </script>
+
+</body>
+
+</html>

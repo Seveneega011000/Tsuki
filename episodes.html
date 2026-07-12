@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EP's — Tsuki 月</title>
+    <meta name="description" content="A concept EP told across eight chapters, each one carrying into the next.">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #171717;
+            --bg-secondary: #2B2B2B;
+            --text-primary: #F5F5F5;
+            --text-muted: #A3A3A3;
+            --text-dim: #737373;
+            --border-subtle: rgba(245, 245, 245, 0.06);
+            --border-hover: rgba(245, 245, 245, 0.18);
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-bg-hover: rgba(255, 255, 255, 0.07);
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-secondary);
+            border-radius: 3px;
+        }
+
+        .bg-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            overflow: hidden;
+            background: var(--bg-primary);
+            pointer-events: none;
+        }
+
+        .bg-image {
+            position: absolute;
+            inset: 0;
+            background: url("assets/moon.jpg") center/cover no-repeat;
+            filter: blur(14px) brightness(0.38) saturate(0.65);
+            transform: scale(1.08);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(23, 23, 23, 0.65) 0%, rgba(23, 23, 23, 0.82) 50%, rgba(23, 23, 23, 0.96) 100%);
+        }
+
+        .mist-container {
+            position: fixed;
+            inset: 0;
+            z-index: -7;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0.18;
+        }
+
+        .mist-layer {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 30%, rgba(245, 245, 245, 0.08) 0%, transparent 55%), radial-gradient(circle at 80% 40%, rgba(245, 245, 245, 0.06) 0%, transparent 50%), radial-gradient(circle at 40% 70%, rgba(245, 245, 245, 0.07) 0%, transparent 60%);
+            filter: blur(60px);
+        }
+
+        .mist-1 {
+            animation: drift-slow 70s linear infinite;
+        }
+
+        .mist-2 {
+            animation: drift-rev 100s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes drift-slow {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: translate(-5%, 4%) rotate(3deg) scale(1.05);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+        }
+
+        @keyframes drift-rev {
+            0% {
+                transform: translate(0, 0) rotate(180deg) scale(1.05);
+            }
+
+            50% {
+                transform: translate(4%, -5%) rotate(183deg) scale(1);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(180deg) scale(1.05);
+            }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(23, 23, 23, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 300;
+            font-size: 20px;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+            letter-spacing: 5px;
+        }
+
+        .logo span {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            position: relative;
+            padding: 6px 0;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .btn-explore {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            padding: 10px 24px;
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-explore:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width:768px) {
+            nav {
+                display: none;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        @media (max-width:768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 100px;
+            font-weight: 300;
+            letter-spacing: 16px;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            opacity: 0;
+            animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 520px;
+            margin-top: 28px;
+            opacity: 0;
+            animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+        }
+
+        .hero-moon {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--text-dim);
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            opacity: 0;
+            animation: fadeIn 2s ease 1.4s forwards;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--text-dim), transparent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--text-primary);
+            animation: slideLine 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        @keyframes slideLine {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            80% {
+                transform: translateY(100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        .episodes-section {
+            padding: 120px 0 160px;
+        }
+
+        .section-label {
+            text-align: center;
+            margin-bottom: 70px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .section-label.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-label h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .section-label::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--text-dim), transparent);
+            margin: 18px auto 0;
+        }
+
+        .episodes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        @media (max-width:768px) {
+            .episodes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .episode-entry {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 44px 40px 36px;
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .episode-entry.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .episode-entry:hover {
+            background: var(--glass-bg-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-7px);
+            box-shadow: 0 16px 44px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+        }
+
+        .episode-tag {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .episode-tag .ep-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .episode-title {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 30px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .episode-title .jp {
+            display: block;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            margin-top: 6px;
+        }
+
+        .episode-preview {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .episode-read {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-top: 8px;
+            transition: var(--transition);
+        }
+
+        .episode-read .arrow {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .episode-entry:hover .episode-read {
+            color: var(--text-primary);
+        }
+
+        .episode-entry:hover .episode-read .arrow {
+            transform: translateX(5px);
+        }
+
+        .episode-entry:nth-child(1) {
+            transition-delay: 0s;
+        }
+
+        .episode-entry:nth-child(2) {
+            transition-delay: 0.08s;
+        }
+
+        .episode-entry:nth-child(3) {
+            transition-delay: 0.16s;
+        }
+
+        .episode-entry:nth-child(4) {
+            transition-delay: 0.24s;
+        }
+
+        .episode-entry:nth-child(5) {
+            transition-delay: 0.32s;
+        }
+
+        .episode-entry:nth-child(6) {
+            transition-delay: 0.4s;
+        }
+
+        .episode-entry:nth-child(7) {
+            transition-delay: 0.48s;
+        }
+
+        .episode-entry:nth-child(8) {
+            transition-delay: 0.56s;
+        }
+
+        /* EP Feature Section */
+        .ep-section {
+            padding: 0 0 100px;
+        }
+
+        .ep-feature-card {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 56px;
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            cursor: pointer;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .ep-feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ep-feature-card:hover {
+            background: var(--glass-bg-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 44px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+        }
+
+        .ep-feature-info {
+            max-width: 620px;
+        }
+
+        .ep-feature-tag {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 18px;
+        }
+
+        .ep-feature-title {
+            font-family: 'Noto Serif JP', 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .ep-feature-title .kanji {
+            display: block;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            margin-top: 10px;
+        }
+
+        .ep-feature-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--text-muted);
+            margin-top: 22px;
+        }
+
+        .ep-feature-action {
+            flex-shrink: 0;
+        }
+
+        .btn-read-ep {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 16px 36px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .ep-feature-card:hover .btn-read-ep {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-hover);
+        }
+
+        .btn-read-ep .arrow {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .ep-feature-card:hover .btn-read-ep .arrow {
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 768px) {
+            .ep-feature-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 40px 32px;
+                gap: 32px;
+            }
+
+            .ep-feature-action {
+                width: 100%;
+            }
+
+            .btn-read-ep {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(10, 10, 10, 0);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            pointer-events: none;
+            transition: background 0.55s ease, backdrop-filter 0.55s ease;
+        }
+
+        .modal-backdrop.open {
+            background: rgba(10, 10, 10, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            pointer-events: all;
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 660px;
+            max-height: 88vh;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            padding: 56px 56px 44px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            overflow: hidden;
+            transform: scale(0.86) translateY(24px);
+            opacity: 0;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+        }
+
+        .modal-backdrop.open .modal-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width:768px) {
+            .modal-panel {
+                padding: 36px 28px 32px;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-close svg {
+            transition: transform 0.4s ease;
+        }
+
+        .modal-close:hover svg {
+            transform: rotate(90deg);
+        }
+
+        .modal-date {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s;
+        }
+
+        .modal-title {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 40px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.25;
+            margin-top: 12px;
+            margin-bottom: 8px;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease 0.28s, transform 0.5s ease 0.28s;
+        }
+
+        .modal-title-jp {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease 0.32s, transform 0.5s ease 0.32s;
+        }
+
+        .modal-divider {
+            width: 48px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            margin-bottom: 32px;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.38s;
+        }
+
+        .modal-body {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 8px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .modal-body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .modal-episode {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--text-muted);
+            line-height: 2.2;
+        }
+
+        .episode-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .episode-line.blank {
+            height: 0.8em;
+        }
+
+        .modal-backdrop.open .modal-date,
+        .modal-backdrop.open .modal-title,
+        .modal-backdrop.open .modal-title-jp,
+        .modal-backdrop.open .modal-divider {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            opacity: 0;
+            transition: opacity 0.5s ease 0.7s;
+        }
+
+        .modal-backdrop.open .modal-nav {
+            opacity: 1;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .nav-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--text-dim);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 60px 0;
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 20px;
+            letter-spacing: 6px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        body {
+            animation: bodyIn 0.8s ease forwards;
+        }
+
+        @keyframes bodyIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .page-transition-out {
+            animation: pageOut 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pageOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══ BACKGROUND ═══ -->
+    <div class="bg-wrapper">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- ═══ MIST ═══ -->
+    <div class="mist-container">
+        <div class="mist-layer mist-1"></div>
+        <div class="mist-layer mist-2"></div>
+    </div>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo">TSUKI <span>月</span></a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="poetry.html">Poetry</a>
+                <a href="stories.html">Stories</a>
+                <a href="episodes.html" class="active">EP's</a>
+            </nav>
+            <button class="btn-explore" onclick="window.location.href='index.html'">Explore</button>
+        </div>
+    </header>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+        <p class="hero-badge">Tsuki Anthology</p>
+        <h1 class="hero-title">Tsuki no Tegami</h1>
+        <p class="hero-subtitle">
+            "Eight tracks, one long night.<br>
+            Each one carries what the last one couldn't finish saying."
+        </p>
+        <div class="hero-moon">月</div>
+
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ═══ EPISODES SECTION ═══ -->
+    <main>
+        <section class="episodes-section">
+            <div class="container">
+
+                <div class="section-label" id="section-label">
+                    <h2>The Tracklist</h2>
+                </div>
+
+                <div class="episodes-grid" id="episodes-grid">
+
+                    <!-- EP I -->
+                    <div class="episode-entry" data-episode="0" tabindex="0" role="button"
+                        aria-label="Open EP I: Intezaar">
+                        <span class="episode-tag"><span class="ep-num">EP I</span><span>14 January 2026</span></span>
+                        <h2 class="episode-title">इंतज़ार<span class="jp">待ち • Machi</span></h2>
+                        <p class="episode-preview">"इंतज़ार कभी सिर्फ़ किसी इंसान का नहीं होता।
+                            कभी-कभी हम उस एहसास का भी इंतज़ार करते रहते हैं, जो उसके साथ चला गया था।"</p>
+                        <span class="episode-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                    <!-- EP II -->
+                    <div class="episode-entry" data-episode="1" tabindex="0" role="button"
+                        aria-label="Open EP II: Khamoshi">
+                        <span class="episode-tag"><span class="ep-num">EP II</span><span>2 February 2026</span></span>
+                        <h2 class="episode-title">ख़ामोशी<span class="jp">沈黙 • Chinmoku</span></h2>
+                        <p class="episode-preview">"कुछ ख़ामोशियाँ इसलिए नहीं होतीं कि कहने को कुछ नहीं बचा...
+                            बल्कि इसलिए कि जो कहना था, वह बहुत देर तक इंतज़ार करता रहा।"</p>
+                        <span class="episode-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                    <!-- EP III -->
+                    <div class="episode-entry" data-episode="2" tabindex="0" role="button"
+                        aria-label="Open EP III: Baarish">
+                        <span class="episode-tag"><span class="ep-num">EP III</span><span>19 February 2026</span></span>
+                        <h2 class="episode-title">बारिश<span class="jp">雨 • Ame</span></h2>
+                        <p class="episode-preview">"बारिश कभी किसी के लिए नहीं बरसती।
+                            फिर भी हर भीगा हुआ दिल उसे अपना समझ लेता है।"</p>
+                        <span class="episode-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                    <!-- EP IV -->
+                    <div class="episode-entry" data-episode="3" tabindex="0" role="button"
+                        aria-label="Open EP IV: Chaand">
+                        <span class="episode-tag"><span class="ep-num">EP IV</span><span>8 March 2026</span></span>
+                        <h2 class="episode-title">चाँद<span class="jp">月 • Tsuki</span></h2>
+                        <p class="episode-preview">"चाँद कभी किसी का नहीं होता।
+                            फिर भी हर अकेला इंसान उसे अपना समझ लेता है।"</p>
+                        <span class="episode-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                    <!-- EP V -->
+                    <div class="episode-entry" data-episode="4" tabindex="0" role="button"
+                        aria-label="Open EP V: Darmiyaan">
+                        <span class="episode-tag"><span class="ep-num">EP V</span><span>27 March 2026</span></span>
+                        <h2 class="episode-title">दरमियाँ<span class="jp">間 • Aida</span></h2>
+                        <p class="episode-preview">"फ़ासले कदमों से नहीं बनते।
+                            कभी-कभी एक अधूरी बात ही दो ज़िंदगियों के बीच उम्रभर की दूरी छोड़ जाती है।"</p>
+                        <span class="episode-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                    <!-- EP VI -->
+                    <div class="episode-entry" data-episode="5" tabindex="0" role="button"
+                        aria-label="Open EP VI: Rooh">
+                        <span class="episode-tag"><span class="ep-num">EP VI</span><span>15 April 2026</span></span>
+                        <h2 class="episode-title">रूह<span class="jp">魂 • Tamashii</span></h2>
+                        <p class="episode-preview">"कुछ लोग हमारी ज़िंदगी में रहने के लिए नहीं आते।
+                            वे हमारी रूह का एक हिस्सा बनकर चले जाते हैं।"</p>
+                        <span class="episode-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                    <!-- EP VII -->
+                    <div class="episode-entry" data-episode="6" tabindex="0" role="button"
+                        aria-label="Open EP VII: Ghar">
+                        <span class="episode-tag"><span class="ep-num">EP VII</span><span>4 May 2026</span></span>
+                        <h2 class="episode-title">घर<span class="jp">家 • Ie</span></h2>
+                        <p class="episode-preview">"घर वह जगह नहीं, जहाँ सब लौट आएँ।
+                            घर वह है, जहाँ लौटकर भी किसी की कमी महसूस की जा सके।"</p>
+                        <span class="episode-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                    <!-- EP VIII -->
+                    <div class="episode-entry" data-episode="7" tabindex="0" role="button"
+                        aria-label="Open EP VIII: Adhoora">
+                        <span class="episode-tag"><span class="ep-num">EP VIII</span><span>21 May 2026</span></span>
+                        <h2 class="episode-title">अधूरा<span class="jp">未完 • Mikan</span></h2>
+                        <p class="episode-preview">"हर कहानी का अंत होना ज़रूरी नहीं।
+                            कुछ कहानियाँ अधूरी रहकर ही पूरी हो जाती हैं।"</p>
+                        <span class="episode-read">Read <span class="arrow">→</span></span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+        <div class="container">
+            <a href="index.html" class="footer-logo" id="footer-logo">TSUKI 月</a>
+            <p class="footer-copy">&copy; 2026 Tsuki. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════
+         READING MODAL
+    ═══════════════════════════════════════════════ -->
+    <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-el">
+
+        <div class="modal-panel" id="modal-panel">
+
+            <!-- Close -->
+            <button class="modal-close" id="modal-close" aria-label="Close episode">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                Close
+            </button>
+
+            <!-- Header (animated in CSS) -->
+            <span class="modal-date" id="modal-date-el"></span>
+            <h2 class="modal-title" id="modal-title-el"></h2>
+            <div class="modal-title-jp" id="modal-title-jp"></div>
+            <div class="modal-divider" id="modal-divider"></div>
+
+            <!-- Episode body -->
+            <div class="modal-body" id="modal-body">
+                <div class="modal-episode" id="modal-episode"></div>
+            </div>
+
+            <!-- Prev / Next -->
+            <nav class="modal-nav" aria-label="Episode navigation">
+                <button class="nav-btn" id="btn-prev" aria-label="Previous episode">← Previous</button>
+                <span class="nav-dot" aria-hidden="true"></span>
+                <button class="nav-btn" id="btn-next" aria-label="Next episode">Next →</button>
+            </nav>
+
+        </div>
+    </div>
+
+    <!-- ═══ JAVASCRIPT ═══ -->
+    <script>
+        /* ─── Episode Data ─── */
+        const EPISODES = [
+            {
+                tag: 'EP I',
+                title: 'इंतज़ार',
+                jp: '待ち • Machi',
+                date: '14 January 2026',
+                lines: [
+                    'कहते हैं,',
+                    'वक़्त हर ज़ख़्म भर देता है।',
+                    'शायद सच कहते होंगे।',
+                    'मगर कुछ ज़ख़्म भरते नहीं,',
+                    'बस इतने पुराने हो जाते हैं',
+                    'कि लोग उन्हें देखना छोड़ देते हैं।',
+                    '',
+                    'मैंने भी',
+                    'तुम्हें भूलने की कोशिश नहीं की।',
+                    'मैंने सिर्फ़',
+                    'तुम्हारे लौट आने की संभावना को',
+                    'ज़िंदा रखा।',
+                    '',
+                    'हर रात,',
+                    'जब ख़ामोशी अपनी सबसे गहरी आवाज़ में बोलती है,',
+                    'और बारिश',
+                    'बिना किसी मंज़िल के गिरती रहती है,',
+                    'मैं उसी अनदेखी जगह पर खड़ा मिलता हूँ—',
+                    'जहाँ',
+                    'न ज़मीन है,',
+                    'न आसमान,',
+                    'सिर्फ़ एक ख़ालीपन...',
+                    'जिसमें हर गिरती बूँद',
+                    'ऐसा महसूस कराती है',
+                    'जैसे वक़्त भी थक चुका हो।',
+                    '',
+                    'लोग पूछते हैं,',
+                    '"अब भी?"',
+                    'मैं मुस्कुरा देता हूँ।',
+                    '',
+                    'क्योंकि',
+                    'इंतज़ार का कोई कैलेंडर नहीं होता।',
+                    'उसके दिन नहीं बदलते,',
+                    'उसकी ऋतुएँ नहीं बदलतीं,',
+                    'उसकी घड़ियाँ नहीं रुकतीं।',
+                    'वह बस...',
+                    'चलता रहता है।',
+                    '',
+                    'कभी-कभी',
+                    'मुझे तुम्हारा चेहरा भी याद नहीं रहता।',
+                    'आवाज़ धुँधली पड़ चुकी है।',
+                    'हँसी भी।',
+                    'शायद',
+                    'तुम्हारी आँखों का रंग भी भूल चुका हूँ।',
+                    '',
+                    'फिर भी,',
+                    'अजीब है ना?',
+                    'यादें धुँधली हो सकती हैं,',
+                    'मगर',
+                    'उनका इंतज़ार नहीं।',
+                    '',
+                    'कभी सोचता हूँ,',
+                    'अगर तुम सच में लौट आए,',
+                    'तो क्या मैं पहचान भी पाऊँगा?',
+                    'या फिर',
+                    'मैं सिर्फ़ उस इंसान का इंतज़ार कर रहा हूँ',
+                    'जो अब इस दुनिया में कहीं नहीं है।',
+                    '',
+                    'बारिश रुक जाती है।',
+                    'ख़ामोशी फिर भी नहीं जाती।',
+                    'और मैं...',
+                    'आज भी वहीं खड़ा हूँ।',
+                    '',
+                    'किसी रास्ते पर नहीं।',
+                    'किसी शहर में नहीं।',
+                    'किसी घर के बाहर भी नहीं।',
+                    '',
+                    'बस...',
+                    'एक ऐसे ख़ालीपन में,',
+                    'जहाँ उम्मीद',
+                    'धीरे-धीरे भीगती रहती है,',
+                    'लेकिन मरती नहीं।',
+                    '',
+                    'शायद',
+                    'तुम कभी लौटकर न आओ।',
+                    'शायद',
+                    'तुम लौट भी आओ।',
+                    '',
+                    'मगर उससे पहले,',
+                    'मुझे इंतज़ार छोड़ना होगा—',
+                    'और मैं...',
+                    'अभी उसके लिए तैयार नहीं हूँ।'
+                ]
+            },
+            {
+                tag: 'EP II',
+                title: 'ख़ामोशी',
+                jp: '沈黙 • Chinmoku',
+                date: '2 February 2026',
+                lines: [
+                    'कहते हैं,',
+                    'ख़ामोशी खाली होती है।',
+                    'मगर जिसने कभी',
+                    'किसी का इंतज़ार किया हो,',
+                    'वह जानता है—',
+                    'सबसे ज़्यादा आवाज़',
+                    'ख़ामोशी ही करती है।',
+                    '',
+                    'उसमें',
+                    'अधूरे सवाल रहते हैं।',
+                    'बिना भेजे गए ख़त रहते हैं।',
+                    'कुछ मुस्कुराहटें,',
+                    'जो कभी किसी तक पहुँच ही नहीं पाईं।',
+                    'और कुछ नाम...',
+                    'जिन्हें अब कोई पुकारता नहीं।',
+                    '',
+                    'मैंने कई बार',
+                    'अपने भीतर शोर पैदा करने की कोशिश की।',
+                    'लोगों से मिला।',
+                    'नई जगहें देखीं।',
+                    'ख़ुद को कामों में बाँट दिया।',
+                    '',
+                    'मगर रात...',
+                    'रात हर बार',
+                    'मुझे वहीं ले आई,',
+                    'जहाँ कुछ भी नहीं था।',
+                    '',
+                    'न कोई रास्ता।',
+                    'न कोई मंज़िल।',
+                    'सिर्फ़ एक ख़ामोशी...',
+                    'जो तुम्हारे जाने के बाद',
+                    'मेरे साथ रह गई।',
+                    '',
+                    'अजीब बात है,',
+                    'तुम्हारी आवाज़',
+                    'धीरे-धीरे यादों से मिट गई।',
+                    '',
+                    'लेकिन',
+                    'तुम्हारे न बोलने की आदत...',
+                    'आज भी वैसी ही है।',
+                    '',
+                    'कभी-कभी लगता है,',
+                    'अगर तुम लौट भी आओ,',
+                    'तो शायद',
+                    'हम दोनों',
+                    'पहले जैसी बातें नहीं कर पाएँगे।',
+                    '',
+                    'क्योंकि इंतज़ार',
+                    'पहले वक़्त बदलता है,',
+                    'फिर इंसान।',
+                    'और उसके बाद...',
+                    'शब्द।',
+                    '',
+                    'अब मैं',
+                    'तुम्हें आवाज़ नहीं देता।',
+                    'न इसलिए कि उम्मीद मर गई है,',
+                    'बल्कि इसलिए...',
+                    'कि अगर तुम लौटो,',
+                    'तो मेरी ख़ामोशी',
+                    'तुम्हें पहचान लेगी।',
+                    '',
+                    'आवाज़ों से पहले।'
+                ]
+            },
+            {
+                tag: 'EP III',
+                title: 'बारिश',
+                jp: '雨 • Ame',
+                date: '19 February 2026',
+                lines: [
+                    'पहले...',
+                    'बारिश सिर्फ़ मौसम हुआ करती थी।',
+                    '',
+                    'लोग छतों के नीचे भागते थे,',
+                    'खिड़कियाँ बंद कर लेते थे,',
+                    'और कहते थे,',
+                    '"भीग जाओगे।"',
+                    '',
+                    'उन्हें क्या पता,',
+                    'कुछ लोग',
+                    'बारिश से बचने के लिए नहीं,',
+                    'उसमें खो जाने के लिए बाहर निकलते हैं।',
+                    '',
+                    'क्योंकि बारिश सवाल नहीं पूछती।',
+                    'वह यह नहीं जानना चाहती',
+                    'कि कौन गया,',
+                    'कौन लौटा,',
+                    'या किसका इंतज़ार अब भी बाकी है।',
+                    '',
+                    'वह बस गिरती रहती है।',
+                    'हर बूँद',
+                    'जैसे किसी पुराने ख़त की स्याही हो,',
+                    'धीरे-धीरे',
+                    'दिल पर फैलती हुई।',
+                    '',
+                    'मैं अक्सर सोचता हूँ,',
+                    'क्या तुम भी',
+                    'कभी इसी बारिश के नीचे रुके होंगे?',
+                    '',
+                    'क्या किसी बूँद ने',
+                    'तुम्हारा नाम भी पुकारा होगा?',
+                    '',
+                    'या सिर्फ़ मैं ही हूँ,',
+                    'जो हर बरसात में',
+                    'तुम्हारी मौजूदगी ढूँढ़ता रहता हूँ।',
+                    '',
+                    'अजीब है...',
+                    'बारिश जितनी तेज़ होती है,',
+                    'यादें उतनी साफ़ सुनाई देती हैं।',
+                    '',
+                    'और जब बारिश थम जाती है,',
+                    'तो एहसास होता है—',
+                    'भीगा हुआ आसमान',
+                    'सूख सकता है,',
+                    'भीगी हुई सड़कें भी,',
+                    'मगर कुछ इंतज़ार',
+                    'पानी नहीं,',
+                    'वक़्त भी नहीं सुखा पाता।',
+                    '',
+                    'इसलिए',
+                    'आज भी,',
+                    'जब पहली बूँद गिरती है,',
+                    'मैं आसमान की ओर नहीं देखता।',
+                    'मैं आँखें बंद कर लेता हूँ।',
+                    '',
+                    'क्योंकि कुछ चेहरे',
+                    'दिखाई नहीं देते—',
+                    'महसूस होते हैं।'
+                ]
+            },
+            {
+                tag: 'EP IV',
+                title: 'चाँद',
+                jp: '月 • Tsuki',
+                date: '8 March 2026',
+                lines: [
+                    'मैंने',
+                    'तुम्हें ढूँढ़ना',
+                    'बहुत पहले छोड़ दिया था।',
+                    '',
+                    'लोगों के चेहरों में,',
+                    'भीड़ में,',
+                    'रास्तों पर,',
+                    'बारिश की हर बूँद में...',
+                    '',
+                    'अब मैं तुम्हें नहीं ढूँढ़ता।',
+                    'अब...',
+                    'मैं सिर्फ़ चाँद को देखता हूँ।',
+                    '',
+                    'वह हर रात',
+                    'बिना कुछ कहे',
+                    'मेरे सामने आ बैठता है।',
+                    '',
+                    'न वह दिलासा देता है।',
+                    'न कोई वादा करता है।',
+                    'बस...',
+                    'चुपचाप',
+                    'मेरे साथ जागता रहता है।',
+                    '',
+                    'शायद इसलिए',
+                    'मुझे उससे अपनापन महसूस होता है।',
+                    '',
+                    'हम दोनों में',
+                    'एक बात तो एक जैसी है।',
+                    'हम दोनों',
+                    'हर रात लौटते हैं...',
+                    'किसी ऐसे के लिए,',
+                    'जो शायद',
+                    'कभी लौटकर नहीं आएगा।',
+                    '',
+                    'कभी-कभी सोचता हूँ,',
+                    'क्या तुमने भी',
+                    'इसी चाँद को देखा होगा?',
+                    '',
+                    'क्या तुम्हारी आँखों में भी',
+                    'यही चाँद',
+                    'इतना ही शांत उतरता होगा?',
+                    '',
+                    'या फिर',
+                    'यह सिर्फ़ मेरी आदत है—',
+                    'हर रोशनी में',
+                    'तुम्हारा अक्स ढूँढ़ लेने की।',
+                    '',
+                    'अजीब है...',
+                    'चाँद',
+                    'हर रात बदलता है।',
+                    'कभी पूरा,',
+                    'कभी आधा,',
+                    'कभी बस',
+                    'एक पतली-सी रेखा।',
+                    '',
+                    'फिर भी',
+                    'कोई उसे अधूरा नहीं कहता।',
+                    '',
+                    'शायद',
+                    'क्योंकि',
+                    'लौटना',
+                    'उसे आता है।',
+                    '',
+                    'और तभी समझ आया...',
+                    'उम्मीद',
+                    'पूरी होने से नहीं,',
+                    'लौटते रहने से ज़िंदा रहती है।',
+                    '',
+                    'उस रात,',
+                    'मैंने पहली बार',
+                    'चाँद से',
+                    'कोई दुआ नहीं माँगी।',
+                    '',
+                    'मैंने बस',
+                    'उसे देखा...',
+                    'और वह',
+                    'मुझे।',
+                    '',
+                    'हम दोनों के बीच',
+                    'कोई शब्द नहीं थे।',
+                    '',
+                    'फिर भी,',
+                    'इतनी ख़ामोशी में',
+                    'पहली बार',
+                    'मुझे अकेलापन नहीं लगा।'
+                ]
+            },
+            {
+                tag: 'EP V',
+                title: 'दरमियाँ',
+                jp: '間 • Aida',
+                date: '27 March 2026',
+                lines: [
+                    'कहते हैं,',
+                    'दो लोग',
+                    'जब दूर हो जाते हैं,',
+                    'तो उनके बीच',
+                    'फ़ासले बढ़ जाते हैं।',
+                    '',
+                    'मुझे हमेशा लगा,',
+                    'फ़ासले बढ़ते नहीं...',
+                    'बस',
+                    'बोलना कम हो जाता है।',
+                    '',
+                    'फिर',
+                    'एक दिन,',
+                    'शब्द ख़त्म हो जाते हैं।',
+                    '',
+                    'और उनके बाद,',
+                    'सिर्फ़',
+                    'दरमियाँ बचता है।',
+                    '',
+                    'एक ऐसा खालीपन,',
+                    'जिसका कोई रंग नहीं,',
+                    'कोई आकार नहीं,',
+                    'फिर भी',
+                    'हर साँस में',
+                    'महसूस होता है।',
+                    '',
+                    'मैंने कई बार',
+                    'उस दूरी को मापने की कोशिश की।',
+                    '',
+                    'बरसातों में।',
+                    'ख़ामोश रातों में।',
+                    'चाँद की आधी रोशनी में।',
+                    '',
+                    'मगर',
+                    'हर बार',
+                    'वह पहले से',
+                    'थोड़ी और लंबी निकली।',
+                    '',
+                    'अजीब है...',
+                    'तुम इतने दूर चले गए,',
+                    'कि अब',
+                    'तुम्हें खोने का डर भी',
+                    'मेरे पास नहीं बचा।',
+                    '',
+                    'क्योंकि',
+                    'जो सच में खो जाता है,',
+                    'उसे दोबारा खोया नहीं जा सकता।',
+                    '',
+                    'कभी-कभी सोचता हूँ,',
+                    'अगर उस दिन',
+                    'हम थोड़ा और ठहर जाते...',
+                    'एक वाक्य और कह देते...',
+                    'एक सवाल पूछ लेते...',
+                    'या',
+                    'बस',
+                    'चुपचाप',
+                    'एक-दूसरे के पास बैठ जाते...',
+                    '',
+                    'तो क्या',
+                    'आज भी',
+                    'इतनी दूरी होती?',
+                    '',
+                    'शायद।',
+                    'शायद नहीं।',
+                    '',
+                    'मगर ज़िंदगी',
+                    "'अगर'",
+                    'का जवाब कभी नहीं देती।',
+                    '',
+                    'उस रात',
+                    'मैंने पहली बार',
+                    'इस दूरी से लड़ना छोड़ दिया।',
+                    '',
+                    'मैंने उसे मिटाने की कोशिश भी नहीं की।',
+                    'मैंने बस',
+                    'उसे अपने भीतर',
+                    'एक शांत जगह दे दी।',
+                    '',
+                    'क्योंकि',
+                    'कुछ लोग',
+                    'हमारी ज़िंदगी से चले जाते हैं,',
+                    'मगर',
+                    'उनके और हमारे बीच जो दरमियाँ रह जाता है...',
+                    'वही',
+                    'धीरे-धीरे',
+                    'हमारा हिस्सा बन जाता है।'
+                ]
+            },
+            {
+                tag: 'EP VI',
+                title: 'रूह',
+                jp: '魂 • Tamashii',
+                date: '15 April 2026',
+                lines: [
+                    'कहते हैं,',
+                    'इंसान',
+                    'जिस्म से जीता है।',
+                    '',
+                    'मगर',
+                    'मैंने देखा है,',
+                    'कुछ लोग',
+                    'रूह में बस जाते हैं।',
+                    '',
+                    'उन्हें छू नहीं सकते।',
+                    'पुकार नहीं सकते।',
+                    'लौटा नहीं सकते।',
+                    '',
+                    'फिर भी',
+                    'वे हर धड़कन के बीच',
+                    'एक शांत-सी जगह घेर लेते हैं।',
+                    '',
+                    'बहुत समय तक',
+                    'मैंने सोचा,',
+                    'मैं तुम्हारा इंतज़ार कर रहा हूँ।',
+                    '',
+                    'फिर लगा,',
+                    'मैं उन बातों का इंतज़ार कर रहा हूँ',
+                    'जो कभी हुई ही नहीं।',
+                    '',
+                    'और अब...',
+                    'समझ आया,',
+                    'मैं किसी का इंतज़ार नहीं कर रहा।',
+                    '',
+                    'मैं बस',
+                    'अपनी ही रूह के उस हिस्से को',
+                    'देखता रहता हूँ,',
+                    'जहाँ तुम्हारा नाम',
+                    'बिना लिखे',
+                    'अब भी मौजूद है।',
+                    '',
+                    'अजीब है...',
+                    'तुम्हारे जाने के बाद',
+                    'मैंने बहुत कुछ खोया।',
+                    '',
+                    'नींद।',
+                    'सुकून।',
+                    'वक़्त का एहसास।',
+                    '',
+                    'मगर',
+                    'एक चीज़ मिली भी।',
+                    'ख़ुद से मिलने की हिम्मत।',
+                    '',
+                    'दर्द ने',
+                    'मुझे कमज़ोर नहीं बनाया।',
+                    'उसने',
+                    'मुझे गहरा बना दिया।',
+                    '',
+                    'अब',
+                    'जब रात होती है,',
+                    'बारिश गिरती है,',
+                    'और चाँद',
+                    'बादलों के पीछे से झाँकता है,',
+                    'तो मैं',
+                    'तुम्हें ढूँढ़ता नहीं।',
+                    '',
+                    'मैं',
+                    'अपने भीतर उतर जाता हूँ।',
+                    '',
+                    'वहाँ',
+                    'एक अजीब-सी ख़ामोशी है।',
+                    '',
+                    'न दर्द है।',
+                    'न शिकायत।',
+                    'न कोई सवाल।',
+                    '',
+                    'सिर्फ़',
+                    'एक रूह...',
+                    'जो अब समझ चुकी है',
+                    'कि कुछ रिश्ते',
+                    'साथ चलने के लिए नहीं,',
+                    'अंदर बस जाने के लिए बनते हैं।',
+                    '',
+                    'और शायद',
+                    'मोहब्बत का सबसे सच्चा रूप',
+                    'साथ रहना नहीं,',
+                    'किसी की रूह में',
+                    'हमेशा के लिए',
+                    'एक धीमी-सी रोशनी बन जाना है।'
+                ]
+            },
+            {
+                tag: 'EP VII',
+                title: 'घर',
+                jp: '家 • Ie',
+                date: '4 May 2026',
+                lines: [
+                    'बहुत सालों तक',
+                    'मैंने समझा,',
+                    'घर वह होता है',
+                    'जहाँ कोई',
+                    'तुम्हारा इंतज़ार करता हो।',
+                    '',
+                    'फिर एक दिन',
+                    'मुझे एहसास हुआ—',
+                    'मैं तो हमेशा',
+                    'किसी और का इंतज़ार करता रहा।',
+                    '',
+                    'और इस बीच,',
+                    'अपने ही दरवाज़े पर',
+                    'कभी दस्तक नहीं दी।',
+                    '',
+                    'मैंने',
+                    'बारिशों को गुज़रते देखा।',
+                    'चाँद को',
+                    'हर रात बदलते देखा।',
+                    'ख़ामोशियों को',
+                    'मेरे भीतर घर बनाते देखा।',
+                    '',
+                    'और उन दूरियों को भी,',
+                    'जिन्होंने',
+                    'मुझे तोड़ा नहीं,',
+                    'धीरे-धीरे',
+                    'मुझे गढ़ दिया।',
+                    '',
+                    'अब',
+                    'जब रात उतरती है,',
+                    'मैं किसी आहट पर',
+                    'मुड़कर नहीं देखता।',
+                    '',
+                    'मैं जानता हूँ—',
+                    'कुछ लोग',
+                    'लौटने के लिए नहीं,',
+                    'याद रह जाने के लिए आते हैं।',
+                    '',
+                    'और कुछ इंतज़ार',
+                    'पूरे होने के लिए नहीं,',
+                    'हमें बदल देने के लिए होते हैं।',
+                    '',
+                    'आज भी',
+                    'बारिश होती है।',
+                    'चाँद भी निकलता है।',
+                    '',
+                    'हवा',
+                    'अब भी तुम्हारा नाम',
+                    'कभी-कभी अपने साथ ले आती है।',
+                    '',
+                    'मगर अब',
+                    'मैं उसे रोकता नहीं।',
+                    'मैं मुस्कुरा देता हूँ।',
+                    '',
+                    'क्योंकि',
+                    'मैंने तुम्हें भुलाया नहीं।',
+                    'मैंने तुम्हें',
+                    'अपने भीतर',
+                    'एक शांत जगह दे दी है।',
+                    '',
+                    'शायद',
+                    'यही घर है।',
+                    '',
+                    'कोई छत नहीं।',
+                    'कोई दीवार नहीं।',
+                    '',
+                    'बस',
+                    'एक रूह,',
+                    'जिसने इंतज़ार से,',
+                    'ख़ामोशी से,',
+                    'बारिश से,',
+                    'चाँद से,',
+                    'और तुम्हारी अनुपस्थिति से',
+                    'जीना सीख लिया।',
+                    '',
+                    'उस रात,',
+                    'कई बरसों बाद,',
+                    'मैंने आसमान की ओर देखा।',
+                    '',
+                    'चाँद वहीं था।',
+                    'फ़र्क़ बस इतना था—',
+                    'इस बार',
+                    'मैं उसे कोई ख़त नहीं दे रहा था।',
+                    '',
+                    'मैंने पहली बार',
+                    'उसकी रोशनी को',
+                    'अपने लिए रख लिया।'
+                ]
+            },
+            {
+                tag: 'EP VIII',
+                title: 'अधूरा',
+                jp: '未完 • Mikan',
+                date: '21 May 2026',
+                lines: [
+                    'मैंने',
+                    'एक समय तक',
+                    'हर रात',
+                    'तुम्हें एक ख़त लिखा।',
+                    '',
+                    'कुछ काग़ज़ों पर।',
+                    'कुछ बारिश में।',
+                    'कुछ',
+                    'सिर्फ़ अपने भीतर।',
+                    '',
+                    'फिर',
+                    'एक दिन',
+                    'मुझे एहसास हुआ—',
+                    'इनमें से',
+                    'कोई भी ख़त',
+                    'तुम तक पहुँचने के लिए नहीं लिखा गया था।',
+                    '',
+                    'वे',
+                    'मुझे',
+                    'मेरे पास वापस लाने के लिए थे।',
+                    '',
+                    'मैंने',
+                    'इंतज़ार किया।',
+                    'ख़ामोशी को सुना।',
+                    '',
+                    'बारिश में',
+                    'अपनी यादों को भीगते देखा।',
+                    '',
+                    'चाँद से',
+                    'बिना शब्दों के बातें कीं।',
+                    '',
+                    'हमारे बीच की दूरी को',
+                    'अपने भीतर जगह दी।',
+                    '',
+                    'अपनी रूह को',
+                    'पहचाना।',
+                    '',
+                    'और अंत में,',
+                    'अपने लिए',
+                    'एक घर बना लिया।',
+                    '',
+                    'फिर भी...',
+                    'कुछ बाकी है।',
+                    '',
+                    'तुम नहीं।',
+                    'तुम्हारी याद भी नहीं।',
+                    '',
+                    'बस',
+                    'एक खाली पन्ना,',
+                    'जिसे मैंने',
+                    'जान-बूझकर',
+                    'अधूरा छोड़ दिया।',
+                    '',
+                    'क्योंकि',
+                    'अगर मैं',
+                    'हर सवाल का जवाब लिख दूँ,',
+                    'तो शायद',
+                    'यह कहानी',
+                    'मेरी नहीं रहेगी।',
+                    '',
+                    'हर इंसान',
+                    'किसी न किसी जगह',
+                    'अधूरा है।',
+                    '',
+                    'किसी की प्रतीक्षा में।',
+                    'किसी पुराने मौसम में।',
+                    'किसी ऐसे नाम के साथ,',
+                    'जिसे वह अब पुकारता नहीं।',
+                    '',
+                    'शायद',
+                    'इसीलिए',
+                    'हम एक-दूसरे को समझ लेते हैं।',
+                    '',
+                    'हमारे घाव',
+                    'एक जैसे नहीं होते।',
+                    '',
+                    'मगर',
+                    'हमारी ख़ामोशियाँ',
+                    'अक्सर',
+                    'एक ही भाषा बोलती हैं।',
+                    '',
+                    'आज,',
+                    'मैंने आख़िरी बार',
+                    'आसमान की ओर देखा।',
+                    '',
+                    'चाँद',
+                    'वैसा ही था।',
+                    'शांत।',
+                    'दूर।',
+                    'अधूरा।',
+                    '',
+                    'मैं मुस्कुराया।',
+                    '',
+                    'पहली बार',
+                    'इसलिए नहीं',
+                    'कि दर्द चला गया था...',
+                    '',
+                    'बल्कि इसलिए',
+                    'कि मैंने उसे',
+                    'अपनी कहानी का',
+                    'अंत नहीं,',
+                    'एक अध्याय मान लिया।',
+                    '',
+                    'मैंने',
+                    'आख़िरी ख़त',
+                    'चाँद को नहीं सौंपा।',
+                    '',
+                    'मैंने उसे',
+                    'खुला छोड़ दिया।',
+                    '',
+                    'शायद',
+                    'किसी और रात,',
+                    'किसी और दिल,',
+                    'किसी और इंतज़ार को',
+                    'उसकी आख़िरी पंक्ति मिल जाए।'
+                ]
+            }
+        ];
+
+        /* ─── State ─── */
+        let currentEpisode = 0;
+        const modal = document.getElementById('modal');
+        const dateEl = document.getElementById('modal-date-el');
+        const titleEl = document.getElementById('modal-title-el');
+        const titleJpEl = document.getElementById('modal-title-jp');
+        const episodeEl = document.getElementById('modal-episode');
+        const bodyEl = document.getElementById('modal-body');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        let lineTimer = null;
+
+        /* ─── Open Modal ─── */
+        function openEpisode(index) {
+            currentEpisode = index;
+            renderEpisode();
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        /* ─── Render Episode ─── */
+        function renderEpisode() {
+            const e = EPISODES[currentEpisode];
+            dateEl.textContent = e.tag + ' — ' + e.date;
+            titleEl.textContent = e.title;
+            titleJpEl.textContent = e.jp;
+
+            episodeEl.innerHTML = '';
+            if (lineTimer) clearTimeout(lineTimer);
+            bodyEl.scrollTop = 0;
+
+            btnPrev.disabled = currentEpisode === 0;
+            btnNext.disabled = currentEpisode === EPISODES.length - 1;
+
+            e.lines.forEach(line => {
+                const span = document.createElement('span');
+                span.className = 'episode-line' + (line === '' ? ' blank' : '');
+                span.textContent = line || '\u00A0';
+                episodeEl.appendChild(span);
+            });
+
+            const lines = episodeEl.querySelectorAll('.episode-line');
+            lines.forEach((line, i) => {
+                lineTimer = setTimeout(() => {
+                    line.style.opacity = '1';
+                    line.style.transform = 'translateY(0)';
+                }, 560 + i * 85);
+            });
+        }
+
+        /* ─── Close Modal ─── */
+        function closeModal() {
+            modal.classList.remove('open');
+            setTimeout(() => {
+                document.body.style.overflow = '';
+                episodeEl.innerHTML = '';
+            }, 550);
+        }
+
+        /* ─── Listeners ─── */
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+
+        modal.addEventListener('click', e => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (!modal.classList.contains('open')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft' && currentEpisode > 0) { currentEpisode--; renderEpisode(); }
+            if (e.key === 'ArrowRight' && currentEpisode < EPISODES.length - 1) { currentEpisode++; renderEpisode(); }
+        });
+
+        btnPrev.addEventListener('click', () => { if (currentEpisode > 0) { currentEpisode--; renderEpisode(); } });
+        btnNext.addEventListener('click', () => { if (currentEpisode < EPISODES.length - 1) { currentEpisode++; renderEpisode(); } });
+
+        document.querySelectorAll('.episode-entry').forEach(card => {
+            card.addEventListener('click', () => openEpisode(+card.dataset.episode));
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') openEpisode(+card.dataset.episode);
+            });
+        });
+
+        /* ─── Scroll Reveal ─── */
+        const revealEls = document.querySelectorAll('.section-label, .episode-entry');
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => obs.observe(el));
+
+        /* ─── Smooth nav transitions ─── */
+        document.querySelectorAll('a[href]').forEach(link => {
+            link.addEventListener('click', e => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('javascript')) return;
+                e.preventDefault();
+                document.body.classList.add('page-transition-out');
+                setTimeout(() => { window.location.href = href; }, 440);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
